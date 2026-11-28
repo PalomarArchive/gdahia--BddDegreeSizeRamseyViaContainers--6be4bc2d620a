@@ -1,0 +1,119 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Size-Ramsey numbers and partition universality for graphs of bounded degree"
+  description: >-
+    Lean 4 statements of an upper bound for the multicolor size-Ramsey numbers of graphs of
+    bounded degree, and of Conjecture 2.9 on the partition universality of sparse random graphs.
+    For Δ ≥ 2 and r ≥ 2, every graph on n vertices with maximum degree at most Δ has r-color
+    size-Ramsey number O(n^(2 - 2(Δ - 1)/(Δ^2 + Δ - 4)) (log n)^3). Conjecture 2.9 says that the binomial random graph
+    G(N, p) with N = Cn and p ≥ C N^(-2/(Δ + 2)) asymptotically almost surely has the property
+    that every r-coloring of its edges has a color class containing every graph on n vertices with
+    maximum degree at most Δ.
+  authors:
+    - "Gabriel Dahia"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Gabriel Dahia"
+
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05C55", "05C80", "05D10"]
+
+sources:
+  - title: "TEMPLATE: title of the source of Conjecture 2.9"
+    authors:
+      - "TEMPLATE: source author"
+    id: "TEMPLATE: stable identifier or versioned URL"
+    type: "paper"
+    location: "Conjecture 2.9"
+    relationship: "formalizes"
+    note: >-
+      The source of Conjecture 2.9, whose statement Challenge.lean formalizes.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+    note: >-
+      The statements use SimpleGraph, SimpleGraph.maxDegree, SimpleGraph.EdgeLabeling and its
+      color classes labelGraph, SimpleGraph.IsContained, Set.ncard, the binomial random graph
+      SimpleGraph.binomialRandom, MeasureTheory.Measure.real, unitInterval, Real.rpow, Real.log
+      and Nat.ceil.
+
+status:
+  scope: >-
+    The project states the upper bound on the size-Ramsey numbers and Conjecture 2.9; neither is
+    proved yet, and the values of the constants C₁, C₂, c and n₀ are not yet given. The sorry
+    counts refer to the library and BoundedDegreeSizeRamseyAndUniversalityPalomar/Solution.lean,
+    where the four constants and the two library theorems each have a sorry;
+    BoundedDegreeSizeRamseyAndUniversalityPalomar/Challenge.lean has the same six placeholders.
+  sorry_count: 6
+  sorry_in_definitions: 4
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Lean 4, Mathlib and a shell. The agent set up the repository in the maintainer's Palomar
+        layout, wrote the statements and checked them with the Lean compiler.
+      cost:
+        wall_time: "one session"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: >-
+        One instruction to prepare the repository for a Palomar submission whose main statements
+        are bounds on the multicolor size-Ramsey numbers and Conjecture 2.9, given as a
+        screenshot, with the proofs left as sorry and the statements in terms of Mathlib
+        definitions. Further instructions asked for Mathlib's maximum degree, for the constants
+        as definitions depending on Δ and r with a separate constant for each result, for the
+        conjecture to be stated for all sufficiently large n with probability at least
+        1 - exp(-c p n^2) instead of asymptotically, and for the size-Ramsey bound
+        C n^(2 - 2(Δ - 1)/(Δ^2 + Δ - 4)) (log n)^3.
+  spend_usd: "not tracked"
+  notes: >-
+    Claude Code wrote the Lean statements, the README and this file at the request of Gabriel
+    Dahia.
+
+fidelity:
+  divergences: >-
+    The constant C of the conjecture is a definition C₂ Δ r, and the bound on the size-Ramsey
+    numbers has the constant C₁ Δ r. The number of vertices N = Cn of the random graph is ⌈Cn⌉.
+    "Asymptotically almost surely" is replaced by an explicit bound: for every n ≥ n₀ Δ r, every
+    p ≥ C N^(-2/(Δ + 2)) in the unit interval gives probability at least 1 - exp(-c p n^2), where
+    c = c Δ r. This is stronger than the probability tending to 1. The
+    conjecture as stated colors the edges of G(n, p); this is read as G(N, p), the random graph
+    of the hypothesis. A graph with maximum degree Δ is read as a graph H on Fin n with
+    SimpleGraph.maxDegree H ≤ Δ, for any decidable adjacency relation, so it covers all graphs of
+    maximum degree at most Δ. An r-coloring of the edges of G is a SimpleGraph.EdgeLabeling G
+    (Fin r), and a color class containing a graph H means that H is isomorphic to a subgraph of
+    the color class (SimpleGraph.IsContained). The size-Ramsey bound is stated directly: there is
+    a graph on Fin N, for some N, with at most C₁ Δ r n^(2 - 2(Δ - 1)/(Δ^2 + Δ - 4)) (log n)^3
+    edges, every r-coloring of whose edges has a color class containing H. The logarithm is the
+    natural logarithm Real.log.
+
+review:
+  status: "unchecked"
+  reviewers: []
+  notes: "Unreviewed"
+
+alignment:
+  namespace: "BoundedDegreeSizeRamseyAndUniversality"
+  statements:
+    - source: "Upper bound on the size-Ramsey numbers of graphs of bounded degree"
+      lean: "BoundedDegreeSizeRamseyAndUniversality.exists_ncard_edgeSet_le_forall_edgeLabeling_exists_isContained'"
+      module: "BoundedDegreeSizeRamseyAndUniversalityPalomar.Challenge"
+      status: "stated, not proved"
+      note: "Stated as BoundedDegreeSizeRamseyAndUniversality.exists_ncard_edgeSet_le_forall_edgeLabeling_exists_isContained in BoundedDegreeSizeRamseyAndUniversality.SizeRamsey, with sorry. The constant is BoundedDegreeSizeRamseyAndUniversality.C₁."
+    - source: "Conjecture 2.9"
+      lean: "BoundedDegreeSizeRamseyAndUniversality.one_sub_exp_le_binomialRandom_real_forall_edgeLabeling_exists_forall_isContained'"
+      module: "BoundedDegreeSizeRamseyAndUniversalityPalomar.Challenge"
+      status: "stated, not proved"
+      note: "Stated as BoundedDegreeSizeRamseyAndUniversality.one_sub_exp_le_binomialRandom_real_forall_edgeLabeling_exists_forall_isContained in BoundedDegreeSizeRamseyAndUniversality.BinomialRandomGraph, with sorry. The constants are BoundedDegreeSizeRamseyAndUniversality.C₂, BoundedDegreeSizeRamseyAndUniversality.c and BoundedDegreeSizeRamseyAndUniversality.n₀."
+
+acknowledgements: "Lean 4 and Mathlib; the Palomar registry template."

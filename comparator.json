@@ -1,0 +1,11 @@
+{
+  "challenge_module": "BoundedDegreeSizeRamseyAndUniversalityPalomar.Challenge",
+  "solution_module": "BoundedDegreeSizeRamseyAndUniversalityPalomar.Solution",
+  "theorem_names": [
+    "BoundedDegreeSizeRamseyAndUniversality.exists_ncard_edgeSet_le_forall_edgeLabeling_exists_isContained'",
+    "BoundedDegreeSizeRamseyAndUniversality.one_sub_exp_le_binomialRandom_real_forall_edgeLabeling_exists_forall_isContained'"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
