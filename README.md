@@ -24,7 +24,8 @@ ${p \ge C N^{-2/(\Delta + 2)}}$, then with high probability every coloring of th
 $G(N, p)$ with $t$ colors has a color class that contains every graph on $n$ vertices with
 maximum degree at most $\Delta$.
 
-**Extended Roedl–Rucinski**
+**Extended Rödl–Ruciński**
+Show more
 (`bin_random_graph_m₂_dens_bdd_deg_partition_univ_thr_le`). Let $\Delta, t \in \mathbb{N}$.
 There exists $C = C(\Delta, t) > 0$ such that, for every $n \ge 3$ and $\theta \ge 1$, if
 $N \ge C n$ and $p \ge C N^{-1/\theta} (\log N)^3$, then with high probability every
@@ -35,13 +36,6 @@ $H$ on $n$ vertices with maximum degree at most $\Delta$ and $m_2(H) \le \theta$
 statements, under the library names with a prime and with `sorry` placeholders.
 [Solution.lean](BddDegreeSizeRamseyViaContainersPalomarPalomar/Solution.lean) derives them from the
 library theorems without the prime.
-
-## Files
-
-| Files in `BddDegreeSizeRamseyViaContainersPalomar/` | Contents |
-| --- | --- |
-| `SizeRamsey.lean` | The constant `C₁` and the upper bound on the size-Ramsey numbers |
-| `BinomialRandomGraph.lean` | The constants `C₂`, `c` and `n₀`, and Conjecture 2.9 |
 
 ## Build
 

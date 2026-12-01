@@ -50,7 +50,7 @@ noncomputable def C₁ (Δ t : ℕ) : ℝ :=
 noncomputable def C₂ (Δ t : ℕ) : ℝ :=
   sorry
 
-/-- The constant `c` in the failure probability `exp(-c Δ t * p * n ^ 2)` of Conlon's Conjecture. -/
+/-- The constant `c` in the failure probability `exp(-c Δ t * p * n ^ 2)`. -/
 noncomputable def c (Δ t : ℕ) : ℝ :=
   sorry
 
@@ -66,8 +66,8 @@ theorem multicolour_sizeRamsey_bdd_deg_le {Δ t n : ℕ} (hΔ : 2 ≤ Δ) (ht : 
       ∀ χ : G.EdgeLabeling (Fin t), ∃ i, H ⊑ χ.labelGraph i := by
   sorry
 
-/-- **Conlon's conjecture** Let `Δ ≥ 2`, `t ≥ 2` and `n ≥ n₀ Δ t`, let `N ≥ ⌈C₂ Δ t * n⌉₊` and let
-`p ≥ C₂ Δ t * N ^ (-2 / (Δ + 2))`. Then, with probability at least `1 - exp (-c Δ t * p * n ^ 2)`,
+/-- **Conlon's conjecture** Let `Δ ≥ 2`, `t ≥ 2` and `n : ℕ`. If `N ≥ ⌈C₂ Δ t * n⌉₊` and
+`p ≥ C₂ Δ t * N ^ (-2 / (Δ + 2))`, then, with probability at least `1 - exp (-c Δ t * p * n ^ 2)`,
 every coloring of the edges of the binomial random graph `G(Fin N, p)` with `t` colors has a color
 class that contains a copy of every graph on `Fin n` with maximum degree at most `Δ`. -/
 theorem bin_random_graph_bdd_deg_partition_univ_thr_le {Δ t n N : ℕ} (hΔ : 2 ≤ Δ) (ht : 2 ≤ t)
@@ -77,7 +77,11 @@ theorem bin_random_graph_bdd_deg_partition_univ_thr_le {Δ t n N : ℕ} (hΔ : 2
         H.maxDegree ≤ Δ → H ⊑ χ.labelGraph i} := by
   sorry
 
-/-- **Extended Roedl–Rucinski** . -/
+/-- **Extended Rödl–Ruciński** Let `Δ ≥ 2`, `t ≥ 2`, `θ ≥ 1` and `n ≥ 3`. If `N ≥ ⌈C₂ Δ t * n⌉₊` and
+`p ≥ C₂ Δ t * N ^ (-1 / θ) * log N ^ 3`, then, with probability at least
+`1 - exp (-c Δ t * p * n ^ 2)`, every coloring of the edges of the binomial random graph
+`G(Fin N, p)` with `t` colors has a color class that contains a copy of every graph on `Fin n` with
+maximum degree at most `Δ` and m₂ density at most `θ`. -/
 theorem bin_random_graph_m₂_dens_bdd_deg_partition_univ_thr_le {Δ t n N : ℕ} {θ : ℝ} (hΔ : 2 ≤ Δ)
     (ht : 2 ≤ t) (hn : 3 ≤ n) (hθ : 1 ≤ θ) (hN : ⌈C₂ Δ t * n⌉₊ ≤ N) {p : I}
     (hp : C₂ Δ t * N ^ (-1 / θ) * log N ^ 3 ≤ p) :
