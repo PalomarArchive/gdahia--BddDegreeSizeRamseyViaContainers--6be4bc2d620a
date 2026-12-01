@@ -20,7 +20,7 @@ $$\hat r_t(H) \le C_1 n^{2 - \frac{2(\Delta - 1)}{\Delta^2 + \Delta - 4}} (\log 
 **Conlon's conjecture: the threshold for partition universality of the binomial random graph**
 (`bin_random_graph_bdd_deg_partition_univ_thr_le`). Let $\Delta, t \in \mathbb{N}$. There exists
 $C_2 = C_2(\Delta, t)$ (`C₂ Δ t`) such that, for every $n \in \mathbb{N}$, if $N \ge C_2 n$ and
-$p \ge C_2 N^{-2/(\Delta + 2)}$, then with high probability every coloring of the edges of
+$p \ge C_2 \, N^{-2/(\Delta + 2)}$, then with high probability every coloring of the edges of
 $G(N, p)$ with $t$ colors has a color class that contains every graph on $n$ vertices with
 maximum degree at most $\Delta$.
 
