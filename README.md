@@ -12,22 +12,22 @@ contains a copy of $H$.
 
 **Upper bound for size-Ramsey numbers for bounded degree graphs**
 (`multicolour_sizeRamsey_bdd_deg_le`). Let $\Delta, t \in \mathbb{N}$. There exists
-$C_1 = C_1(\Delta, t)$ (`C₁ Δ r`) such that every graph $H$ on $n$ vertices with maximum degree
+$C_1 = C_1(\Delta, t) > 0$ such that every graph $H$ on $n$ vertices with maximum degree
 at most $\Delta$ satisfies
 
-$$\hat r_t(H) \le C_1 n^{2 - \frac{2(\Delta - 1)}{\Delta^2 + \Delta - 4}} (\log n)^3.$$
+$$\hat r_t(H) \le C n^{2 - \frac{2(\Delta - 1)}{\Delta^2 + \Delta - 4}} (\log n)^3.$$
 
 **Conlon's conjecture: the threshold for partition universality of the binomial random graph**
 (`bin_random_graph_bdd_deg_partition_univ_thr_le`). Let $\Delta, t \in \mathbb{N}$. There exists
-$C_2 = C_2(\Delta, t)$ (`C₂ Δ t`) such that, for every $n \in \mathbb{N}$, if $N \ge C_2 n$ and
-$p \ge C N^{-2/(\Delta + 2)}$, then with high probability every coloring of the edges of
+$C = C(\Delta, t) > 0$ such that, for every $n \in \mathbb{N}$, if $N \ge C n$ and
+${p \ge C N^{-2/(\Delta + 2)}}$, then with high probability every coloring of the edges of
 $G(N, p)$ with $t$ colors has a color class that contains every graph on $n$ vertices with
 maximum degree at most $\Delta$.
 
 **Extended Roedl–Rucinski**
 (`bin_random_graph_m₂_dens_bdd_deg_partition_univ_thr_le`). Let $\Delta, t \in \mathbb{N}$.
-There exists $C_2 = C_2(\Delta, t)$ (`C₂ Δ t`) such that, for every $n \ge 3$ and $\theta \ge 1$,
-if $N \ge C_2 n$ and $p \ge C_2 N^{-1/\theta} (\log N)^3$, then with high probability every
+There exists $C = C(\Delta, t) > 0$ such that, for every $n \ge 3$ and $\theta \ge 1$, if
+$N \ge C n$ and $p \ge C N^{-1/\theta} (\log N)^3$, then with high probability every
 coloring of the edges of $G(N, p)$ with $t$ colors has a color class that contains every graph
 $H$ on $n$ vertices with maximum degree at most $\Delta$ and $m_2(H) \le \theta$.
 
