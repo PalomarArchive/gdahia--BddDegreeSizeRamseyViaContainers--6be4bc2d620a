@@ -1,10 +1,10 @@
-name = "BoundedDegreeSizeRamseyAndUniversality"
+name = "BddDegreeSizeRamseyViaContainers"
 enableArtifactCache = true
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["BoundedDegreeSizeRamseyAndUniversality", "Solution"]
+defaultTargets = ["BddDegreeSizeRamseyViaContainers", "Solution"]
 lintDriver = "batteries/runLinter"
-lintDriverArgs = ["BoundedDegreeSizeRamseyAndUniversality"]
+lintDriverArgs = ["BddDegreeSizeRamseyViaContainers"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -19,15 +19,15 @@ rev = "v4.36.0"
 
 # The proof development; `Solution.lean` imports it.
 [[lean_lib]]
-name = "BoundedDegreeSizeRamseyAndUniversality"
+name = "BddDegreeSizeRamseyViaContainers"
 
 # The statement-only surface a reader audits. Not a default target, so that `lake build` does not
 # build its `sorry`s; the comparator job builds it by name.
 [[lean_lib]]
 name = "Challenge"
-roots = ["BoundedDegreeSizeRamseyAndUniversalityPalomar.Challenge"]
+roots = ["BddDegreeSizeRamseyViaContainersPalomar.Challenge"]
 
 # Proves the declarations stated in `Challenge.lean`; Comparator checks the two agree.
 [[lean_lib]]
 name = "Solution"
-roots = ["BoundedDegreeSizeRamseyAndUniversalityPalomar.Solution"]
+roots = ["BddDegreeSizeRamseyViaContainersPalomar.Solution"]
