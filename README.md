@@ -25,7 +25,6 @@ $G(N, p)$ with $t$ colors has a color class that contains every graph on $n$ ver
 maximum degree at most $\Delta$.
 
 **Extended Rödl–Ruciński**
-Show more
 (`bin_random_graph_m₂_dens_bdd_deg_partition_univ_thr_le`). Let $\Delta, t \in \mathbb{N}$.
 There exists $C = C(\Delta, t) > 0$ such that, for every $n \ge 3$ and $\theta \ge 1$, if
 $N \ge C n$ and $p \ge C N^{-1/\theta} (\log N)^3$, then with high probability every
