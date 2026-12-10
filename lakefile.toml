@@ -1,5 +1,8 @@
 name = "BddDegreeSizeRamseyViaContainers"
 enableArtifactCache = true
+# Copies cached build outputs of dependencies such as TauCeti into their build directories, so
+# that `lake env lean` finds their `.olean` files.
+restoreAllArtifacts = true
 version = "0.1.0"
 keywords = ["math"]
 defaultTargets = ["BddDegreeSizeRamseyViaContainers", "Solution"]
@@ -12,10 +15,37 @@ relaxedAutoImplicit = false
 weak.linter.mathlibStandardSet = true
 maxSynthPendingDepth = 3
 
+# The graph removal lemma.
+[[require]]
+name = "HypergraphRemovalLemma"
+git = "https://github.com/gdahia/HypergraphRemovalLemma"
+rev = "main"
+
+# Theorem 1.1 of Campos and Cheng and Theorem A of Campos and Samotij.
+[[require]]
+name = "HypergraphContainers"
+git = "https://github.com/gdahia/HypergraphContainers"
+rev = "main"
+
+# Wilson's theorem on clique decompositions of complete graphs.
+[[require]]
+name = "ExistenceOfSteinerSystems"
+git = "https://github.com/gdahia/ExistenceOfSteinerSystems"
+rev = "main"
+
+# Multicolor Ramsey numbers.
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "a76c352bdc18d47c5e5c740c18f398d1015b675f"
+
+# Required last: Lake lets later requires shadow earlier ones, so Mathlib's own manifest pins its
+# dependencies rather than the manifests of the repositories above. The commit is the one
+# TauCeti pins.
 [[require]]
 name = "mathlib"
-scope = "leanprover-community"
-rev = "v4.36.0"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52"
 
 # The proof development; `Solution.lean` imports it.
 [[lean_lib]]

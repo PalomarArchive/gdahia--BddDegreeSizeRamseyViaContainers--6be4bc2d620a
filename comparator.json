@@ -1,9 +1,10 @@
 {
-  "challenge_module": "BoundedDegreeSizeRamseyAndUniversalityPalomar.Challenge",
-  "solution_module": "BoundedDegreeSizeRamseyAndUniversalityPalomar.Solution",
+  "challenge_module": "BddDegreeSizeRamseyViaContainersPalomar.Challenge",
+  "solution_module": "BddDegreeSizeRamseyViaContainersPalomar.Solution",
   "theorem_names": [
-    "BoundedDegreeSizeRamseyAndUniversality.exists_ncard_edgeSet_le_forall_edgeLabeling_exists_isContained'",
-    "BoundedDegreeSizeRamseyAndUniversality.one_sub_exp_le_binomialRandom_real_forall_edgeLabeling_exists_forall_isContained'"
+    "BddDegreeSizeRamseyViaContainers.multicolour_sizeRamsey_bdd_deg_le'",
+    "BddDegreeSizeRamseyViaContainers.bin_random_graph_bdd_deg_partition_univ_thr_le'",
+    "BddDegreeSizeRamseyViaContainers.bin_random_graph_m₂_dens_bdd_deg_partition_univ_thr_le'"
   ],
   "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],

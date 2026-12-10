@@ -5,32 +5,37 @@ Authors: Gabriel Dahia
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Combinatorics.SimpleGraph.Coloring.EdgeLabeling
 public import Mathlib.Combinatorics.SimpleGraph.Copy
 public import Mathlib.Probability.Combinatorics.BinomialRandomGraph.Defs
+public import BddDegreeSizeRamseyViaContainers.Basic
+public import BddDegreeSizeRamseyViaContainers.SimpleGraph.TwoDensity
+import BddDegreeSizeRamseyViaContainers.BinomialRandomGraph.TwoDensity
+import BddDegreeSizeRamseyViaContainers.BinomialRandomGraph.Universality
+import Mathlib.Tactic.Lemma
 
 /-!
 # Partition universality of sparse binomial random graphs
 
-A graph `G` is `r`-partition universal for the graphs on `n` vertices with maximum degree at most
-`Δ` if every coloring of the edges of `G` with `r` colors has a color class that contains a copy of
-every such graph. The law of the binomial random graph on `V` with edge probability `p` is
-`G(V, p)`, that is `SimpleGraph.binomialRandom V p`.
+A graph `G` is `t`-partition universal for a family of graphs if every coloring of the edges of
+`G` with `t` colors has a color class that contains a copy of every graph of the family. The law of
+the binomial random graph on `V` with edge probability `p` is `G(V, p)`, that is
+`SimpleGraph.binomialRandom V p`.
 
-## Main definitions
-
-* `C₂ Δ r`: the constant `C` of Conjecture 2.9.
-* `c Δ r`: the constant in the failure probability `exp (-c Δ r * p * n ^ 2)`.
-* `n₀ Δ r`: the number of vertices from which on Conjecture 2.9 holds.
+The constants `C₂` and `c` of the statements are defined in
+`BddDegreeSizeRamseyViaContainers.Basic`.
 
 ## Main statements
 
-* `one_sub_exp_le_binomialRandom_real_forall_edgeLabeling_exists_forall_isContained`:
-  Conjecture 2.9. For `Δ ≥ 2`, `r ≥ 2` and `n ≥ n₀ Δ r`, with `N = ⌈C₂ Δ r * n⌉₊` and
-  `p ≥ C₂ Δ r * N ^ (-2 / (Δ + 2))`, the binomial random graph `G(Fin N, p)` is `r`-partition
-  universal for the graphs on `n` vertices with maximum degree at most `Δ` with probability at
-  least `1 - exp (-c Δ r * p * n ^ 2)`.
+* `BddDegreeSizeRamseyViaContainers.bin_random_graph_bdd_deg_partition_univ_thr_le`: Theorem 1.2
+  of the paper, Conlon's conjecture. If `N ≥ ⌈C₂ Δ t * n⌉₊` and `p ≥ C₂ Δ t * N ^ (-2 / (Δ + 2))`,
+  then `G(Fin N, p)` is `t`-partition universal for the graphs on `Fin n` with maximum degree at
+  most `Δ` with probability at least `1 - exp (-c Δ t * p * n ^ 2)`.
+* `BddDegreeSizeRamseyViaContainers.bin_random_graph_m₂_dens_bdd_deg_partition_univ_thr_le`:
+  Theorem 1.3 of the paper. If `N ≥ ⌈C₂ Δ t * n⌉₊` and `p ≥ C₂ Δ t * N ^ (-1 / θ) * log N ^ 3`,
+  then `G(Fin N, p)` is `t`-partition universal for the graphs on `Fin n` with maximum degree at
+  most `Δ` and maximum 2-density at most `θ` with probability at least
+  `1 - exp (-c Δ t * p * n ^ 2)`.
 -/
 
 public section
@@ -38,30 +43,43 @@ public section
 open Real unitInterval
 open scoped SimpleGraph
 
-namespace BoundedDegreeSizeRamseyAndUniversality
+namespace BddDegreeSizeRamseyViaContainers
 
-/-- The constant `C` of Conjecture 2.9 for maximum degree `Δ` and `r` colors. -/
-noncomputable def C₂ (Δ r : ℕ) : ℝ :=
-  sorry
+/-- If `c ≤ c'`, then `1 - exp (-c * p * n ^ 2) ≤ 1 - exp (-c' * p * n ^ 2)`. -/
+private lemma one_sub_exp_le_one_sub_exp {c' : ℝ} {p : I} {n : ℕ} (h : c Δ t ≤ c') :
+    1 - exp (-c Δ t * p * n ^ 2) ≤ 1 - exp (-c' * p * n ^ 2) := by
+  have := nonneg p
+  gcongr
 
-/-- The constant `c` in the failure probability `exp (-c Δ r * p * n ^ 2)` of Conjecture 2.9. -/
-noncomputable def c (Δ r : ℕ) : ℝ :=
-  sorry
-
-/-- The number of vertices `n₀` from which on Conjecture 2.9 holds. -/
-noncomputable def n₀ (Δ r : ℕ) : ℕ :=
-  sorry
-
-/-- **Conjecture 2.9.** Let `Δ ≥ 2`, `r ≥ 2` and `n ≥ n₀ Δ r`, let `N = ⌈C₂ Δ r * n⌉₊` and let
-`p ≥ C₂ Δ r * N ^ (-2 / (Δ + 2))`. Then, with probability at least `1 - exp (-c Δ r * p * n ^ 2)`,
-every coloring of the edges of the binomial random graph `G(Fin N, p)` with `r` colors has a color
-class that contains a copy of every graph on `Fin n` with maximum degree at most `Δ`. -/
-theorem one_sub_exp_le_binomialRandom_real_forall_edgeLabeling_exists_forall_isContained
-    {Δ r n : ℕ} (hΔ : 2 ≤ Δ) (hr : 2 ≤ r) (hn : n₀ Δ r ≤ n) {p : I}
-    (hp : C₂ Δ r * (⌈C₂ Δ r * n⌉₊ : ℝ) ^ (-2 / (Δ + 2) : ℝ) ≤ p) :
-    1 - exp (-c Δ r * p * n ^ 2) ≤ (G(Fin ⌈C₂ Δ r * n⌉₊, p)).real
-      {G | ∀ χ : G.EdgeLabeling (Fin r), ∃ i, ∀ (H : SimpleGraph (Fin n)) [DecidableRel H.Adj],
+/-- **Conlon's conjecture** (Theorem 1.2). Let `Δ ≥ 2`, `t ≥ 2` and `n : ℕ`. If
+`N ≥ ⌈C₂ Δ t * n⌉₊` and `p ≥ C₂ Δ t * N ^ (-2 / (Δ + 2))`, then, with probability at least
+`1 - exp (-c Δ t * p * n ^ 2)`, every coloring of the edges of the binomial random graph
+`G(Fin N, p)` with `t` colors has a color class that contains a copy of every graph on `Fin n` with
+maximum degree at most `Δ`. -/
+theorem bin_random_graph_bdd_deg_partition_univ_thr_le {Δ t n N : ℕ} (hΔ : 2 ≤ Δ) (ht : 2 ≤ t)
+    (hN : ⌈C₂ Δ t * n⌉₊ ≤ N) {p : I} (hp : C₂ Δ t * N ^ (-2 / (Δ + 2) : ℝ) ≤ p) :
+    1 - exp (-c Δ t * p * n ^ 2) ≤ (G(Fin N, p)).real {G | ∀ χ : G.EdgeLabeling (Fin t),
+      ∃ i, ∀ (H : SimpleGraph (Fin n)) [DecidableRel H.Adj],
         H.maxDegree ≤ Δ → H ⊑ χ.labelGraph i} := by
-  sorry
+  grw [one_sub_exp_le_one_sub_exp (min_le_left _ _)]
+  apply SimpleGraph.one_sub_exp_le_binomialRandom_real_of_maxDegree_le hΔ ht
+  · grw [← hN, C₂, ← le_max_left]
+  · grw [← hp, C₂, ← le_max_left]
 
-end BoundedDegreeSizeRamseyAndUniversality
+/-- **Extended Rödl–Ruciński** (Theorem 1.3). Let `Δ ≥ 2`, `t ≥ 2`, `θ ≥ 1` and `n ≥ 3`. If
+`N ≥ ⌈C₂ Δ t * n⌉₊` and `p ≥ C₂ Δ t * N ^ (-1 / θ) * log N ^ 3`, then, with probability at least
+`1 - exp (-c Δ t * p * n ^ 2)`, every coloring of the edges of the binomial random graph
+`G(Fin N, p)` with `t` colors has a color class that contains a copy of every graph on `Fin n` with
+maximum degree at most `Δ` and maximum 2-density at most `θ`. -/
+theorem bin_random_graph_m₂_dens_bdd_deg_partition_univ_thr_le {Δ t n N : ℕ} {θ : ℝ}
+    (hΔ : 2 ≤ Δ) (ht : 2 ≤ t) (hn : 3 ≤ n) (hθ : 1 ≤ θ) (hN : ⌈C₂ Δ t * n⌉₊ ≤ N) {p : I}
+    (hp : C₂ Δ t * N ^ (-1 / θ) * log N ^ 3 ≤ p) :
+    1 - exp (-c Δ t * p * n ^ 2) ≤ (G(Fin N, p)).real
+      {G | ∀ χ : G.EdgeLabeling (Fin t), ∃ i, ∀ (H : SimpleGraph (Fin n)) [DecidableRel H.Adj],
+        H.maxDegree ≤ Δ ∧ H.m₂Density (by simpa) ≤ θ → H ⊑ χ.labelGraph i} := by
+  grw [one_sub_exp_le_one_sub_exp (min_le_right _ _)]
+  apply SimpleGraph.one_sub_exp_le_binomialRandom_real_of_m₂Density_le hΔ ht hn hθ
+  · grw [← hN, C₂, ← le_max_right]
+  · grw [← hp, C₂, ← le_max_right]
+
+end BddDegreeSizeRamseyViaContainers

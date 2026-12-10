@@ -2,15 +2,17 @@
 version: "v0.4"
 
 project:
-  name: "Size-Ramsey numbers and partition universality for graphs of bounded degree"
+  name: "Size-Ramsey for bounded-degree graphs via containers"
   description: >-
-    Lean 4 statements of an upper bound for the multicolor size-Ramsey numbers of graphs of
-    bounded degree, and of Conjecture 2.9 on the partition universality of sparse random graphs.
-    For Δ ≥ 2 and r ≥ 2, every graph on n vertices with maximum degree at most Δ has r-color
-    size-Ramsey number O(n^(2 - 2(Δ - 1)/(Δ^2 + Δ - 4)) (log n)^3). Conjecture 2.9 says that the binomial random graph
-    G(N, p) with N = Cn and p ≥ C N^(-2/(Δ + 2)) asymptotically almost surely has the property
-    that every r-coloring of its edges has a color class containing every graph on n vertices with
-    maximum degree at most Δ.
+    A Lean 4 formalization of the three main results of "Size-Ramsey for bounded-degree graphs
+    via containers" by Campos, Dahia, Marciano and Mota. For Δ ≥ 3 and t ≥ 2, every graph on n
+    vertices with maximum degree at most Δ has t-color size-Ramsey number
+    O(n^(2 - 2(Δ - 1)/(Δ^2 + Δ - 4)) (log n)^3). For Δ ≥ 2 and t ≥ 2, if N ≥ Cn and
+    p ≥ C N^(-2/(Δ + 2)), then with probability at least 1 - exp(-c p n^2) every t-coloring of
+    the edges of the binomial random graph G(N, p) has a color class containing every graph on n
+    vertices with maximum degree at most Δ, which is Conlon's conjecture. The same holds for the
+    graphs with maximum degree at most Δ and maximum 2-density at most θ if
+    p ≥ C N^(-1/θ) (log N)^3.
   authors:
     - "Gabriel Dahia"
   license: "Apache-2.0"
@@ -22,15 +24,49 @@ classification:
   msc2020: ["05C55", "05C80", "05D10"]
 
 sources:
-  - title: "TEMPLATE: title of the source of Conjecture 2.9"
+  - title: "Size-Ramsey for bounded-degree graphs via containers"
     authors:
-      - "TEMPLATE: source author"
-    id: "TEMPLATE: stable identifier or versioned URL"
+      - "Marcelo Campos"
+      - "Gabriel Dahia"
+      - "João Pedro Marciano"
+      - "Guilherme O. Mota"
+    id: "arxiv:2612.15401"
     type: "paper"
-    location: "Conjecture 2.9"
+    location: "Theorems 1.1, 1.2 and 1.3"
     relationship: "formalizes"
     note: >-
-      The source of Conjecture 2.9, whose statement Challenge.lean formalizes.
+      main.annotations.jsonl links the statements of the paper to the Lean declarations that
+      formalize them. The project proves its three main
+      theorems with explicit constants, as listed in fidelity.divergences, and follows the
+      structure of their proofs.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Containers meets Park–Pham"
+    authors:
+      - "Marcelo Campos"
+      - "Xinbu Cheng"
+    id: "arxiv:2612.07914"
+    type: "paper"
+    location: "Theorem 1.1"
+    relationship: "background"
+    note: >-
+      The container lemma of this paper, through its formalization in HypergraphContainers,
+      gives the containers for the graphs without a copy of a graph of bounded degree used in the
+      proofs of Theorems 1.1, 1.2 and 1.3 of the source.
+    license: "CC-BY-4.0"
+    author_endorsement: "not-contacted"
+  - title: "Towards an optimal hypergraph container lemma"
+    authors:
+      - "Marcelo Campos"
+      - "Wojciech Samotij"
+    id: "doi:10.1007/s00493-026-00214-1"
+    type: "paper"
+    location: "Theorem A"
+    relationship: "background"
+    note: >-
+      Theorem A of this paper, through its formalization in HypergraphContainers, gives the
+      containers for the graphs without a clique used in the proof of Theorem 1.2 of the source.
+      The preprint is arXiv:2408.06617.
     license: "unknown"
     author_endorsement: "not-contacted"
 
@@ -38,21 +74,46 @@ related_formalizations:
   - id: "https://github.com/leanprover-community/mathlib4"
     relationship: "builds-on"
     note: >-
-      The statements use SimpleGraph, SimpleGraph.maxDegree, SimpleGraph.EdgeLabeling and its
-      color classes labelGraph, SimpleGraph.IsContained, Set.ncard, the binomial random graph
-      SimpleGraph.binomialRandom, MeasureTheory.Measure.real, unitInterval, Real.rpow, Real.log
-      and Nat.ceil.
+      Mathlib provides simple graphs, SimpleGraph.maxDegree, copies SimpleGraph.Copy and
+      SimpleGraph.Free, edge colorings SimpleGraph.EdgeLabeling and their color classes
+      labelGraph, SimpleGraph.DeleteFar, Szemerédi's regularity lemma, Turán's theorem,
+      hypergraphs Hypergraph α, the binomial random graph SimpleGraph.binomialRandom,
+      MeasureTheory.Measure.real, unitInterval, Real.rpow, Real.log and Nat.ceil.
+  - id: "https://github.com/gdahia/HypergraphContainers"
+    relationship: "builds-on"
+    note: >-
+      Hypergraph.exists_fingerprints_containers_cover, Theorem 1.1 of Campos and Cheng, gives the
+      fingerprints and containers for the graphs without a copy of a graph of bounded degree, and
+      Hypergraph.exists_containers_cover_two_le, Theorem A of Campos and Samotij, those for the
+      graphs without a clique.
+  - id: "https://github.com/gdahia/HypergraphRemovalLemma"
+    relationship: "builds-on"
+    note: >-
+      The graph removal lemma SimpleGraph.graph_removal removes the copies of K_d from each
+      container for the graphs without a clique K_d.
+  - id: "https://github.com/gdahia/ExistenceOfSteinerSystems"
+    relationship: "builds-on"
+    note: >-
+      SimpleGraph.exists_isCliqueDecomposition_iff_dvd, the existence of decompositions of the
+      complete graph into cliques, gives the random clique graph of the proof of Theorem 1.1 of
+      the source.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+    note: >-
+      The recurrence TauCeti.ramseyNumber_add_card_le for multicolor Ramsey numbers gives the
+      bound (t + 1)^((t + 1) k) on the t-color Ramsey number of K_k used in the proofs of the
+      three theorems. The project uses the toolchain and the Mathlib revision that TauCeti pins.
 
 status:
   scope: >-
-    The project states the upper bound on the size-Ramsey numbers and Conjecture 2.9; neither is
-    proved yet, and the values of the constants C₁, C₂, c and n₀ are not yet given. The sorry
-    counts refer to the library and BoundedDegreeSizeRamseyAndUniversalityPalomar/Solution.lean,
-    where the four constants and the two library theorems each have a sorry;
-    BoundedDegreeSizeRamseyAndUniversalityPalomar/Challenge.lean has the same six placeholders.
-  sorry_count: 6
-  sorry_in_definitions: 4
-  axioms: []
+    The project proves the three main theorems of the source, with the constants C₁, C₂ and c
+    given as explicit definitions in BddDegreeSizeRamseyViaContainers.Basic. The library and
+    BddDegreeSizeRamseyViaContainersPalomar/Solution.lean have no sorry.
+    BddDegreeSizeRamseyViaContainersPalomar/Challenge.lean copies the definitions of the constants
+    and states the three theorems with three placeholders, one for each theorem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
 
 automation:
   methods:
@@ -60,42 +121,88 @@ automation:
       models: ["Claude Opus 5.5"]
       framework: "Claude Code"
       tool_setup: >-
-        Lean 4, Mathlib and a shell. The agent set up the repository in the maintainer's Palomar
-        layout, wrote the statements and checked them with the Lean compiler.
+        Lean 4, Mathlib, the dependency repositories and a shell. The agent read the paper, wrote
+        the statements of the intermediate results, and distributed their proofs and those of the
+        three main theorems among parallel subagents, each of which wrote and checked one part with
+        the Lean compiler. The agent then checked the whole library with the Lean compiler, the
+        linter and lake shake, and wrote the README and this file.
       cost:
-        wall_time: "one session"
+        wall_time: "three sessions"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: >-
-        One instruction to prepare the repository for a Palomar submission whose main statements
-        are bounds on the multicolor size-Ramsey numbers and Conjecture 2.9, given as a
-        screenshot, with the proofs left as sorry and the statements in terms of Mathlib
-        definitions. Further instructions asked for Mathlib's maximum degree, for the constants
-        as definitions depending on Δ and r with a separate constant for each result, for the
-        conjecture to be stated for all sufficiently large n with probability at least
+        Eleven instructions over three sessions: five in the first, five in the second and one in
+        the third. The first instruction asked the agent to prepare the repository for a Palomar
+        submission whose main statements are bounds on the multicolor size-Ramsey numbers and
+        Conjecture 2.9, given as a screenshot, with the proofs left as sorry and the statements in
+        terms of Mathlib definitions. The next four asked for Mathlib's maximum degree, for the
+        constants as definitions depending on Δ and r with a separate constant for each result,
+        for the conjecture to be stated for all sufficiently large n with probability at least
         1 - exp(-c p n^2) instead of asymptotically, and for the size-Ramsey bound
-        C n^(2 - 2(Δ - 1)/(Δ^2 + Δ - 4)) (log n)^3.
+        C n^(2 - 2(Δ - 1)/(Δ^2 + Δ - 4)) (log n)^3. After the maintainer added the third theorem
+        and renamed the statements, the sixth instruction asked the agent to formalize the paper,
+        using the container lemma of Campos and Cheng, the graph removal lemma and the existence
+        of designs from the maintainer's repositories, and proving the container theorem for
+        cliques from Theorem A of Campos and Samotij and the supersaturation lemma of the paper.
+        The seventh asked the agent to copy the proofs of a sibling repository into this one
+        instead of depending on it, and the eighth to link the paper to the formalization in the
+        literature-links format. The ninth asked whether TauCeti has a bound for multicolor Ramsey
+        numbers and Chernoff's inequalities, and the tenth to move the project to TauCeti's
+        toolchain and depend on it instead of copying its files. In the third session, the
+        eleventh asked the agent to bring the project in line with the maintainer's standards for
+        Palomar submissions and Lean projects, and to update the links from the paper to the
+        formalization. Asked whether comparator should treat the constants as definition holes or
+        whether Challenge.lean should copy their definitions, the maintainer chose to copy them,
+        confirmed the repository name for the links, and chose the name of the module of the
+        constants.
   spend_usd: "not tracked"
   notes: >-
     Claude Code wrote the Lean statements, the README and this file at the request of Gabriel
-    Dahia.
+    Dahia, and later the proofs. Asked to formalize the paper, the agent copied the container
+    theorem for cliques and the supersaturation lemma for families from a sibling repository of
+    the maintainer. It then stated the intermediate results of the paper as Lean lemmas and had
+    parallel subagents prove them and the three main theorems. In the extension of the random
+    Ramsey theorem, it replaced Turán's theorem by Mathlib's Turán bound and the Ramsey bound
+    (t + 1)^((t + 1) k), derived from TauCeti, and it wrote Chernoff's inequalities as bounds on
+    finite sums. The agent proved the supersaturation lemma for covers of small weight for the
+    hyperedges contained in a copy of H, and handled small N in the container theorem for graphs
+    of bounded degree by taking every H-free graph as its own container. It modeled the random
+    clique graph of the proof of Theorem 1.1 as a random subset of a decomposition of the
+    complete graph into cliques. The agent also replaced the bound on the maximum 2-density in
+    the proof of Theorem 1.2 by (Δ + 2)/2 - 1/Δ for every Δ ≥ 2, and the statement of the
+    size-Ramsey bound now assumes Δ ≥ 3, as in the paper. TauCeti offers the recurrence for
+    multicolor Ramsey numbers but no closed bound and only an upper tail for binomial
+    distributions, so the agent kept its own Chernoff bounds and moved the project to TauCeti's
+    toolchain and Mathlib revision. Asked to apply the maintainer's standards, the agent had
+    eight parallel subagents restyle the proofs, one for each group of files, splitting long
+    proofs into lemmas along the argument of the paper without changing any public statement.
+    It then checked the library with the Lean compiler, the linter and lake shake, rewrote the
+    README, and pointed the links of main.annotations.jsonl to this repository. It also linked the
+    seven labeled statements of the paper that had no link, each statement proved by a private
+    lemma through the public theorem whose proof contains it. To let comparator accept the
+    constants, the agent gathered their definitions in one module,
+    BddDegreeSizeRamseyViaContainers.Basic, named at the maintainer's choice, copied them into
+    Challenge.lean in the same order, and checked that every constant the three statements depend
+    on elaborates to the same term in Challenge.lean and Solution.lean. It renamed the constant of
+    the container theorem for graphs without a clique to CliqueContainers.C, after the symbol C of
+    the paper. Every proof is checked by Lean.
 
 fidelity:
   divergences: >-
-    The constant C of the conjecture is a definition C₂ Δ r, and the bound on the size-Ramsey
-    numbers has the constant C₁ Δ r. The number of vertices N = Cn of the random graph is ⌈Cn⌉.
-    "Asymptotically almost surely" is replaced by an explicit bound: for every n ≥ n₀ Δ r, every
-    p ≥ C N^(-2/(Δ + 2)) in the unit interval gives probability at least 1 - exp(-c p n^2), where
-    c = c Δ r. This is stronger than the probability tending to 1. The
-    conjecture as stated colors the edges of G(n, p); this is read as G(N, p), the random graph
-    of the hypothesis. A graph with maximum degree Δ is read as a graph H on Fin n with
-    SimpleGraph.maxDegree H ≤ Δ, for any decidable adjacency relation, so it covers all graphs of
-    maximum degree at most Δ. An r-coloring of the edges of G is a SimpleGraph.EdgeLabeling G
-    (Fin r), and a color class containing a graph H means that H is isomorphic to a subgraph of
-    the color class (SimpleGraph.IsContained). The size-Ramsey bound is stated directly: there is
-    a graph on Fin N, for some N, with at most C₁ Δ r n^(2 - 2(Δ - 1)/(Δ^2 + Δ - 4)) (log n)^3
-    edges, every r-coloring of whose edges has a color class containing H. The logarithm is the
-    natural logarithm Real.log.
+    The constants C of Theorems 1.2 and 1.3 are one definition C₂ Δ t, and the constant of
+    Theorem 1.1 is C₁ Δ t. "With high probability" is replaced by an explicit bound: for every
+    N ≥ ⌈C₂ Δ t n⌉ and every p in the unit interval with p ≥ C₂ Δ t N^(-2/(Δ + 2)), or
+    p ≥ C₂ Δ t N^(-1/θ) (log N)^3 in Theorem 1.3, the property holds with probability at least
+    1 - exp(-c p n^2), where c = c Δ t. The graphs with maximum degree Δ in the paper are read as
+    the graphs H on Fin n with SimpleGraph.maxDegree H ≤ Δ, for any decidable adjacency
+    relation, which covers all graphs of maximum degree at most Δ. Theorem 1.3 assumes n ≥ 3, so
+    that the maximum 2-density SimpleGraph.m₂Density is defined; it is the maximum of
+    (e(H[s]) - 1)/(#s - 2) over the sets s of at least three vertices. A t-coloring of the edges
+    of G is a SimpleGraph.EdgeLabeling G (Fin t), and a color class containing H means that H is
+    isomorphic to a subgraph of the color class (SimpleGraph.IsContained). The size-Ramsey bound
+    is stated directly: there is a graph on Fin N, for some N, with at most
+    C₁ Δ t n^(2 - 2(Δ - 1)/(Δ^2 + Δ - 4)) (log n)^3 edges, every t-coloring of whose edges has a
+    color class containing H. The logarithm is the natural logarithm Real.log.
 
 review:
   status: "unchecked"
@@ -103,17 +210,22 @@ review:
   notes: "Unreviewed"
 
 alignment:
-  namespace: "BoundedDegreeSizeRamseyAndUniversality"
+  namespace: "BddDegreeSizeRamseyViaContainers"
   statements:
-    - source: "Upper bound on the size-Ramsey numbers of graphs of bounded degree"
-      lean: "BoundedDegreeSizeRamseyAndUniversality.exists_ncard_edgeSet_le_forall_edgeLabeling_exists_isContained'"
-      module: "BoundedDegreeSizeRamseyAndUniversalityPalomar.Challenge"
-      status: "stated, not proved"
-      note: "Stated as BoundedDegreeSizeRamseyAndUniversality.exists_ncard_edgeSet_le_forall_edgeLabeling_exists_isContained in BoundedDegreeSizeRamseyAndUniversality.SizeRamsey, with sorry. The constant is BoundedDegreeSizeRamseyAndUniversality.C₁."
-    - source: "Conjecture 2.9"
-      lean: "BoundedDegreeSizeRamseyAndUniversality.one_sub_exp_le_binomialRandom_real_forall_edgeLabeling_exists_forall_isContained'"
-      module: "BoundedDegreeSizeRamseyAndUniversalityPalomar.Challenge"
-      status: "stated, not proved"
-      note: "Stated as BoundedDegreeSizeRamseyAndUniversality.one_sub_exp_le_binomialRandom_real_forall_edgeLabeling_exists_forall_isContained in BoundedDegreeSizeRamseyAndUniversality.BinomialRandomGraph, with sorry. The constants are BoundedDegreeSizeRamseyAndUniversality.C₂, BoundedDegreeSizeRamseyAndUniversality.c and BoundedDegreeSizeRamseyAndUniversality.n₀."
+    - source: "Theorem 1.1"
+      lean: "BddDegreeSizeRamseyViaContainers.multicolour_sizeRamsey_bdd_deg_le'"
+      module: "BddDegreeSizeRamseyViaContainersPalomar.Challenge"
+      status: "proved"
+      note: "Proved as BddDegreeSizeRamseyViaContainers.multicolour_sizeRamsey_bdd_deg_le in BddDegreeSizeRamseyViaContainers.SizeRamsey. The constant is BddDegreeSizeRamseyViaContainers.C₁."
+    - source: "Theorem 1.2"
+      lean: "BddDegreeSizeRamseyViaContainers.bin_random_graph_bdd_deg_partition_univ_thr_le'"
+      module: "BddDegreeSizeRamseyViaContainersPalomar.Challenge"
+      status: "proved"
+      note: "Proved as BddDegreeSizeRamseyViaContainers.bin_random_graph_bdd_deg_partition_univ_thr_le in BddDegreeSizeRamseyViaContainers.BinomialRandomGraph. The constants are BddDegreeSizeRamseyViaContainers.C₂ and BddDegreeSizeRamseyViaContainers.c."
+    - source: "Theorem 1.3"
+      lean: "BddDegreeSizeRamseyViaContainers.bin_random_graph_m₂_dens_bdd_deg_partition_univ_thr_le'"
+      module: "BddDegreeSizeRamseyViaContainersPalomar.Challenge"
+      status: "proved"
+      note: "Proved as BddDegreeSizeRamseyViaContainers.bin_random_graph_m₂_dens_bdd_deg_partition_univ_thr_le in BddDegreeSizeRamseyViaContainers.BinomialRandomGraph. The constants are BddDegreeSizeRamseyViaContainers.C₂ and BddDegreeSizeRamseyViaContainers.c."
 
 acknowledgements: "Lean 4 and Mathlib; the Palomar registry template."
