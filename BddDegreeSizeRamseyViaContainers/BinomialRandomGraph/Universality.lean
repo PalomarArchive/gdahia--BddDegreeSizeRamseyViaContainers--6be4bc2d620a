@@ -5,10 +5,10 @@ Authors: Gabriel Dahia
 -/
 module
 
+public import BddDegreeSizeRamseyViaContainers.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Coloring.EdgeLabeling
 public import Mathlib.Combinatorics.SimpleGraph.Copy
 public import Mathlib.Probability.Combinatorics.BinomialRandomGraph.Defs
-public import BddDegreeSizeRamseyViaContainers.Basic
 import BddDegreeSizeRamseyViaContainers.Analysis.Log
 import BddDegreeSizeRamseyViaContainers.Container.BoundedDegree
 import BddDegreeSizeRamseyViaContainers.Container.CliqueFree
@@ -291,7 +291,7 @@ end BddDegreeSizeRamseyViaContainers.Universality
 
 namespace SimpleGraph
 
-open BddDegreeSizeRamseyViaContainers hiding c
+open BddDegreeSizeRamseyViaContainers hiding C c
 open BddDegreeSizeRamseyViaContainers.Universality
 
 variable {V : Type*}

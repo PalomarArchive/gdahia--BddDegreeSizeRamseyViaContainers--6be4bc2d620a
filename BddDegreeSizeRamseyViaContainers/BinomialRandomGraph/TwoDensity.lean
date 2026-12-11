@@ -5,11 +5,11 @@ Authors: Gabriel Dahia
 -/
 module
 
+public import BddDegreeSizeRamseyViaContainers.Basic
+public import BddDegreeSizeRamseyViaContainers.SimpleGraph.TwoDensity
 public import Mathlib.Combinatorics.SimpleGraph.Coloring.EdgeLabeling
 public import Mathlib.Combinatorics.SimpleGraph.Copy
 public import Mathlib.Probability.Combinatorics.BinomialRandomGraph.Defs
-public import BddDegreeSizeRamseyViaContainers.Basic
-public import BddDegreeSizeRamseyViaContainers.SimpleGraph.TwoDensity
 import BddDegreeSizeRamseyViaContainers.Container.BoundedDegree
 import BddDegreeSizeRamseyViaContainers.Probability.Binomial
 import BddDegreeSizeRamseyViaContainers.SimpleGraph.Count
@@ -161,7 +161,7 @@ end BddDegreeSizeRamseyViaContainers.TwoDensity
 
 namespace SimpleGraph
 
-open BddDegreeSizeRamseyViaContainers hiding c
+open BddDegreeSizeRamseyViaContainers hiding C c
 open BddDegreeSizeRamseyViaContainers.TwoDensity Finset
 
 /-! ### Containers for the graphs of bounded degree and 2-density -/

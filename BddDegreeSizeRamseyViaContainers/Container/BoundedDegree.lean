@@ -87,7 +87,8 @@ end BddDegreeSizeRamseyViaContainers.Containers
 
 namespace SimpleGraph
 
-open BddDegreeSizeRamseyViaContainers BddDegreeSizeRamseyViaContainers.Containers Hypergraph
+open BddDegreeSizeRamseyViaContainers hiding C
+open BddDegreeSizeRamseyViaContainers.Containers Hypergraph
 open BddDegreeSizeRamseyViaContainers.Supersaturation (CWeight deltaWeight two_le_CWeight
   deltaWeight_pos deltaWeight_lt)
 

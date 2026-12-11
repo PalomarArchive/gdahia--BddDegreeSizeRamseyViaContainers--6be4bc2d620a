@@ -8,11 +8,16 @@ project:
     via containers" by Campos, Dahia, Marciano and Mota. For Δ ≥ 3 and t ≥ 2, every graph on n
     vertices with maximum degree at most Δ has t-color size-Ramsey number
     O(n^(2 - 2(Δ - 1)/(Δ^2 + Δ - 4)) (log n)^3). For Δ ≥ 2 and t ≥ 2, if N ≥ Cn and
-    p ≥ C N^(-2/(Δ + 2)), then with probability at least 1 - exp(-c p n^2) every t-coloring of
+    p ≥ C N^(-2/(Δ + 2)), then with probability at least 1 - exp(-p n^2/C) every t-coloring of
     the edges of the binomial random graph G(N, p) has a color class containing every graph on n
     vertices with maximum degree at most Δ, which is Conlon's conjecture. The same holds for the
     graphs with maximum degree at most Δ and maximum 2-density at most θ if
-    p ≥ C N^(-1/θ) (log N)^3.
+    p ≥ C N^(-1/θ) (log N)^3. The constant of all three results is the value
+    C = ack(2Δ + 128, Δ + t) of the Ackermann function. The project also proves the matching
+    lower bound for Conlon's conjecture: if n ≥ Δ + 1 and p ≤ c N^(-2/(Δ + 2)) with
+    c = 1/ack(64, Δ), then G(N, p) has this property with probability at most
+    N^(-1/(Δ + 2))/c. It follows from the 0-statement of the random Ramsey theorem of Rödl and
+    Ruciński for the clique K_(Δ+1), formalized after the proof of Nenadov and Steger.
   authors:
     - "Gabriel Dahia"
   license: "Apache-2.0"
@@ -69,6 +74,35 @@ sources:
       The preprint is arXiv:2408.06617.
     license: "unknown"
     author_endorsement: "not-contacted"
+  - title: "A Short Proof of the Random Ramsey Theorem"
+    authors:
+      - "Rajko Nenadov"
+      - "Angelika Steger"
+    id: "doi:10.1017/S0963548314000832"
+    type: "paper"
+    location: "Theorem 1 (0-statement), Lemma 6, Theorem 7 and Lemma 13"
+    relationship: "formalizes"
+    note: >-
+      Combinatorics, Probability and Computing 25(1) (2016), 130–144. The project formalizes the
+      proof of the 0-statement of the random Ramsey theorem for two colors and the clique
+      K_(Δ+1), Δ ≥ 2, and derives from it the lower bound for Conlon's conjecture,
+      BddDegreeSizeRamseyViaContainers.le_bin_random_graph_bdd_deg_partition_univ_thr.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Threshold functions for Ramsey properties"
+    authors:
+      - "Vojtěch Rödl"
+      - "Andrzej Ruciński"
+    id: "doi:10.1090/S0894-0347-1995-1276825-6"
+    type: "paper"
+    location: "Theorem 1"
+    relationship: "background"
+    note: >-
+      Journal of the American Mathematical Society 8(4) (1995), 917–942. The random Ramsey
+      theorem, whose 0-statement for cliques gives the lower bound for Conlon's conjecture; the
+      project follows the shorter proof of Nenadov and Steger.
+    license: "unknown"
+    author_endorsement: "not-contacted"
 
 related_formalizations:
   - id: "https://github.com/leanprover-community/mathlib4"
@@ -78,7 +112,8 @@ related_formalizations:
       SimpleGraph.Free, edge colorings SimpleGraph.EdgeLabeling and their color classes
       labelGraph, SimpleGraph.DeleteFar, Szemerédi's regularity lemma, Turán's theorem,
       hypergraphs Hypergraph α, the binomial random graph SimpleGraph.binomialRandom,
-      MeasureTheory.Measure.real, unitInterval, Real.rpow, Real.log and Nat.ceil.
+      MeasureTheory.Measure.real, unitInterval, Real.rpow, Real.log, Nat.ceil and the Ackermann
+      function ack.
   - id: "https://github.com/gdahia/HypergraphContainers"
     relationship: "builds-on"
     note: >-
@@ -106,11 +141,13 @@ related_formalizations:
 
 status:
   scope: >-
-    The project proves the three main theorems of the source, with the constants C₁, C₂ and c
-    given as explicit definitions in BddDegreeSizeRamseyViaContainers.Basic. The library and
-    BddDegreeSizeRamseyViaContainersPalomar/Solution.lean have no sorry.
-    BddDegreeSizeRamseyViaContainersPalomar/Challenge.lean copies the definitions of the constants
-    and states the three theorems with three placeholders, one for each theorem.
+    The project proves the three main theorems of the source, with the explicit constant
+    C Δ t = ack (2 * Δ + 128) (Δ + t) defined in BddDegreeSizeRamseyViaContainers.Basic, and the
+    lower bound for Conlon's conjecture, with the constant c Δ = 1 / ack 64 Δ defined there too,
+    through the 0-statement of the random Ramsey theorem for K_(Δ+1) after Nenadov and Steger.
+    The library and BddDegreeSizeRamseyViaContainersPalomar/Solution.lean have no sorry.
+    BddDegreeSizeRamseyViaContainersPalomar/Challenge.lean copies the definitions of the
+    constants and states the four theorems with four placeholders, one for each theorem.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -127,12 +164,12 @@ automation:
         the Lean compiler. The agent then checked the whole library with the Lean compiler, the
         linter and lake shake, and wrote the README and this file.
       cost:
-        wall_time: "three sessions"
+        wall_time: "four sessions"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: >-
-        Eleven instructions over three sessions: five in the first, five in the second and one in
-        the third. The first instruction asked the agent to prepare the repository for a Palomar
+        Fourteen instructions over four sessions: five in the first, five in the second, one in
+        the third and three in the fourth. The first instruction asked the agent to prepare the repository for a Palomar
         submission whose main statements are bounds on the multicolor size-Ramsey numbers and
         Conjecture 2.9, given as a screenshot, with the proofs left as sorry and the statements in
         terms of Mathlib definitions. The next four asked for Mathlib's maximum degree, for the
@@ -154,7 +191,17 @@ automation:
         formalization. Asked whether comparator should treat the constants as definition holes or
         whether Challenge.lean should copy their definitions, the maintainer chose to copy them,
         confirmed the repository name for the links, and chose the name of the module of the
-        constants.
+        constants. In the fourth session, the twelfth asked the agent to depend on the published
+        dependency repositories instead of local copies, and to state the three theorems with
+        one constant in terms of Δ and t, large enough that Challenge.lean needs none of the
+        constants of the proofs. Told that the published ExistenceOfSteinerSystems lacks an import
+        that TauCeti's Mathlib revision requires, the maintainer chose to publish the fix in that
+        repository. The thirteenth asked the agent to prove the lower bound for Conlon's
+        conjecture through a clique on Δ + 1 vertices and to add it to Challenge.lean and
+        Solution.lean, and the fourteenth, noting that the bound comes from the work of Rödl and
+        Ruciński, to formalize the proof of Nenadov and Steger, whose paper the maintainer added
+        to the repository. Asked how to state the bound, the maintainer chose an explicit
+        constant of its own, depending on Δ only.
   spend_usd: "not tracked"
   notes: >-
     Claude Code wrote the Lean statements, the README and this file at the request of Gabriel
@@ -185,15 +232,32 @@ automation:
     Challenge.lean in the same order, and checked that every constant the three statements depend
     on elaborates to the same term in Challenge.lean and Solution.lean. It renamed the constant of
     the container theorem for graphs without a clique to CliqueContainers.C, after the symbol C of
-    the paper. Every proof is checked by Lean.
+    the paper. Asked later for one constant, the agent chose C Δ t = ack (2 * Δ + 128) (Δ + t)
+    and wrote BddDegreeSizeRamseyViaContainers.Computability.Ackermann, which bounds sums,
+    products, powers, ceilings and iterates of values of the Ackermann function by one of its
+    values. Through it, the agent bounded the regularity bound and each constant of the proofs by
+    C Δ t, restated the three theorems with C Δ t in place of C₁, C₂ and 1/c, and removed the
+    copies of the constants of the proofs from Challenge.lean. It then checked the library with
+    the Lean compiler, the linter and lake shake. For the lower bound for Conlon's conjecture, the
+    agent specialized the proof of Nenadov and Steger to two colors and the clique K_(Δ+1). It
+    stated the reduction to graphs whose pairs are all closed, the coloring of sparse graphs
+    (Theorem 7 and Lemma 13 of Nenadov and Steger), the building sequences and their process
+    (Lemma 6), the first moment bounds and the assembly as Lean lemmas, and had six parallel
+    subagents prove them. It replaced Claims 10 and 11 by a potential function counting fully
+    open copies, and bounded the constants by ack 38 Δ through the Ackermann calculus; the
+    statement uses c Δ = 1 / ack 64 Δ. The reduction to closed pairs needs k ≥ 2, which holds
+    for k = Δ + 1. The agent proved the lower bound from the 0-statement with the graph made of
+    a clique on Δ + 1 vertices and isolated vertices, and added it to Challenge.lean and
+    Solution.lean with the constant c. It then checked the library with the Lean compiler, the
+    linter and lake shake. Every proof is checked by Lean.
 
 fidelity:
   divergences: >-
-    The constants C of Theorems 1.2 and 1.3 are one definition C₂ Δ t, and the constant of
-    Theorem 1.1 is C₁ Δ t. "With high probability" is replaced by an explicit bound: for every
-    N ≥ ⌈C₂ Δ t n⌉ and every p in the unit interval with p ≥ C₂ Δ t N^(-2/(Δ + 2)), or
-    p ≥ C₂ Δ t N^(-1/θ) (log N)^3 in Theorem 1.3, the property holds with probability at least
-    1 - exp(-c p n^2), where c = c Δ t. The graphs with maximum degree Δ in the paper are read as
+    The constants of Theorems 1.1, 1.2 and 1.3 and the constant c of the failure probability
+    are one definition C Δ t = ack (2 * Δ + 128) (Δ + t), where ack is the Ackermann function.
+    "With high probability" is replaced by an explicit bound: for every N ≥ C Δ t n and every p
+    in the unit interval with p ≥ C Δ t N^(-2/(Δ + 2)), or p ≥ C Δ t N^(-1/θ) (log N)^3 in
+    Theorem 1.3, the property holds with probability at least 1 - exp(-p n^2/C Δ t). The graphs with maximum degree Δ in the paper are read as
     the graphs H on Fin n with SimpleGraph.maxDegree H ≤ Δ, for any decidable adjacency
     relation, which covers all graphs of maximum degree at most Δ. Theorem 1.3 assumes n ≥ 3, so
     that the maximum 2-density SimpleGraph.m₂Density is defined; it is the maximum of
@@ -201,8 +265,16 @@ fidelity:
     of G is a SimpleGraph.EdgeLabeling G (Fin t), and a color class containing H means that H is
     isomorphic to a subgraph of the color class (SimpleGraph.IsContained). The size-Ramsey bound
     is stated directly: there is a graph on Fin N, for some N, with at most
-    C₁ Δ t n^(2 - 2(Δ - 1)/(Δ^2 + Δ - 4)) (log n)^3 edges, every t-coloring of whose edges has a
-    color class containing H. The logarithm is the natural logarithm Real.log.
+    C Δ t n^(2 - 2(Δ - 1)/(Δ^2 + Δ - 4)) (log n)^3 edges, every t-coloring of whose edges has a
+    color class containing H. The logarithm is the natural logarithm Real.log. The lower bound
+    for Conlon's conjecture is stated with the explicit constant c Δ = 1 / ack 64 Δ: for every
+    N and every p in the unit interval with p ≤ c Δ N^(-2/(Δ + 2)), and every n ≥ Δ + 1 and
+    t ≥ 2, partition universality holds with probability at most N^(-1/(Δ + 2))/c Δ. Nenadov
+    and Steger prove the 0-statement of the random Ramsey theorem for any number r ≥ 2 of colors
+    and every graph F that is not a forest of stars or, for r = 2, of paths of length 3; the
+    project proves it only
+    for two colors and F = K_(Δ+1), Δ ≥ 2, with the bound N^(-1/(Δ + 2))/c Δ on the probability
+    that every 2-coloring has a monochromatic K_(Δ+1).
 
 review:
   status: "unchecked"
@@ -216,16 +288,21 @@ alignment:
       lean: "BddDegreeSizeRamseyViaContainers.multicolour_sizeRamsey_bdd_deg_le'"
       module: "BddDegreeSizeRamseyViaContainersPalomar.Challenge"
       status: "proved"
-      note: "Proved as BddDegreeSizeRamseyViaContainers.multicolour_sizeRamsey_bdd_deg_le in BddDegreeSizeRamseyViaContainers.SizeRamsey. The constant is BddDegreeSizeRamseyViaContainers.C₁."
+      note: "Proved as BddDegreeSizeRamseyViaContainers.multicolour_sizeRamsey_bdd_deg_le in BddDegreeSizeRamseyViaContainers.SizeRamsey. The constant is BddDegreeSizeRamseyViaContainers.C."
     - source: "Theorem 1.2"
       lean: "BddDegreeSizeRamseyViaContainers.bin_random_graph_bdd_deg_partition_univ_thr_le'"
       module: "BddDegreeSizeRamseyViaContainersPalomar.Challenge"
       status: "proved"
-      note: "Proved as BddDegreeSizeRamseyViaContainers.bin_random_graph_bdd_deg_partition_univ_thr_le in BddDegreeSizeRamseyViaContainers.BinomialRandomGraph. The constants are BddDegreeSizeRamseyViaContainers.C₂ and BddDegreeSizeRamseyViaContainers.c."
+      note: "Proved as BddDegreeSizeRamseyViaContainers.bin_random_graph_bdd_deg_partition_univ_thr_le in BddDegreeSizeRamseyViaContainers.BinomialRandomGraph. The constant is BddDegreeSizeRamseyViaContainers.C."
     - source: "Theorem 1.3"
       lean: "BddDegreeSizeRamseyViaContainers.bin_random_graph_m₂_dens_bdd_deg_partition_univ_thr_le'"
       module: "BddDegreeSizeRamseyViaContainersPalomar.Challenge"
       status: "proved"
-      note: "Proved as BddDegreeSizeRamseyViaContainers.bin_random_graph_m₂_dens_bdd_deg_partition_univ_thr_le in BddDegreeSizeRamseyViaContainers.BinomialRandomGraph. The constants are BddDegreeSizeRamseyViaContainers.C₂ and BddDegreeSizeRamseyViaContainers.c."
+      note: "Proved as BddDegreeSizeRamseyViaContainers.bin_random_graph_m₂_dens_bdd_deg_partition_univ_thr_le in BddDegreeSizeRamseyViaContainers.BinomialRandomGraph. The constant is BddDegreeSizeRamseyViaContainers.C."
+    - source: "Nenadov and Steger, Theorem 1 (0-statement), for two colors and K_(Δ+1)"
+      lean: "BddDegreeSizeRamseyViaContainers.le_bin_random_graph_bdd_deg_partition_univ_thr'"
+      module: "BddDegreeSizeRamseyViaContainersPalomar.Challenge"
+      status: "proved"
+      note: "The lower bound for Conlon's conjecture, derived from the 0-statement BddDegreeSizeRamseyViaContainers.binomialRandom_real_not_exists_monoCliqueFree_le in BddDegreeSizeRamseyViaContainers.RandomRamsey.ZeroStatement. Proved as BddDegreeSizeRamseyViaContainers.le_bin_random_graph_bdd_deg_partition_univ_thr in BddDegreeSizeRamseyViaContainers.BinomialRandomGraph. The constant is BddDegreeSizeRamseyViaContainers.c."
 
 acknowledgements: "Lean 4 and Mathlib; the Palomar registry template."

@@ -4,7 +4,8 @@
   "theorem_names": [
     "BddDegreeSizeRamseyViaContainers.multicolour_sizeRamsey_bdd_deg_le'",
     "BddDegreeSizeRamseyViaContainers.bin_random_graph_bdd_deg_partition_univ_thr_le'",
-    "BddDegreeSizeRamseyViaContainers.bin_random_graph_m₂_dens_bdd_deg_partition_univ_thr_le'"
+    "BddDegreeSizeRamseyViaContainers.bin_random_graph_m₂_dens_bdd_deg_partition_univ_thr_le'",
+    "BddDegreeSizeRamseyViaContainers.le_bin_random_graph_bdd_deg_partition_univ_thr'"
   ],
   "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],

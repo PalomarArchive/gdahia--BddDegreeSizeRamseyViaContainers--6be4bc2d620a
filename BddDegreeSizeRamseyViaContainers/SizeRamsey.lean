@@ -8,11 +8,11 @@ module
 public import BddDegreeSizeRamseyViaContainers.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Coloring.EdgeLabeling
 public import Mathlib.Combinatorics.SimpleGraph.Copy
-import BddDegreeSizeRamseyViaContainers.Container.BoundedDegree
-import BddDegreeSizeRamseyViaContainers.SimpleGraph.Ramsey
 import BddDegreeSizeRamseyViaContainers.Analysis.Log
+import BddDegreeSizeRamseyViaContainers.Container.BoundedDegree
 import BddDegreeSizeRamseyViaContainers.Probability.Binomial
 import BddDegreeSizeRamseyViaContainers.SimpleGraph.Decomposition
+import BddDegreeSizeRamseyViaContainers.SimpleGraph.Ramsey
 import BddDegreeSizeRamseyViaContainers.SimpleGraph.TwoDensity
 import ExistenceOfSteinerSystems.CompleteGraph
 import Mathlib.Analysis.Complex.ExponentialBounds
@@ -32,7 +32,7 @@ The proof keeps each clique of a decomposition of a complete graph into cliques 
 independently with probability `p`, and shows with the union bound over the containers that some
 outcome has few edges and a color class containing a copy of `H` in each coloring.
 
-The constant `C₁` of the statement and the parameters of the proof are defined in
+The constant `C` of the statement, the constant `C₁` of the proof and its parameters are defined in
 `BddDegreeSizeRamseyViaContainers.Basic`.
 
 ## Main statements
@@ -40,7 +40,7 @@ The constant `C₁` of the statement and the parameters of the proof are defined
 * `BddDegreeSizeRamseyViaContainers.multicolour_sizeRamsey_bdd_deg_le`: Theorem 1.1 of the paper.
   For `Δ ≥ 3` and `t ≥ 2`, the `t`-color size-Ramsey number of a graph on `n` vertices with
   maximum degree at most `Δ` is at most
-  `C₁ Δ t * n ^ (2 - 2 * (Δ - 1) / (Δ ^ 2 + Δ - 4)) * log n ^ 3`.
+  `C Δ t * n ^ (2 - 2 * (Δ - 1) / (Δ ^ 2 + Δ - 4)) * log n ^ 3`.
 -/
 
 public section
@@ -703,7 +703,7 @@ private lemma exists_isCliqueDecomposition_top (hn : 1 ≤ n) :
   have hK : 2 ^ 2 ^ (2 ^ 10 * k Δ t ^ 3) ≤ k Δ t * (k Δ t - 1) * K Δ t * n + 1 := by
     grw [← k_mul_K_mul_le, ← (by grind [two_le_k] : 1 ≤ k Δ t), ← hn, one_mul, mul_one, K]
     grind
-  obtain ⟨𝒞, h𝒞⟩ := (SimpleGraph.exists_isCliqueDecomposition_iff_dvd (k Δ t) two_le_k hK).2
+  obtain ⟨𝒞, h𝒞⟩ := (SimpleGraph.exists_isCliqueDecomposition_iff_dvd two_le_k hK).2
     (by simpa [mul_assoc] using sub_one_dvd_and_choose_two_dvd (k Δ t) (K Δ t * n))
   exact ⟨(Set.toFinite 𝒞).toFinset, by rwa [Set.Finite.coe_toFinset]⟩
 
@@ -737,19 +737,20 @@ end Final
 
 /-- **Size-Ramsey numbers of graphs of bounded degree** (Theorem 1.1). For `Δ ≥ 3` and `t ≥ 2`,
 the `t`-color size-Ramsey number of a graph `H` on `Fin n` with maximum degree at most `Δ` is at
-most `C₁ Δ t * n ^ (2 - 2 * (Δ - 1) / (Δ ^ 2 + Δ - 4)) * log n ^ 3`: some graph `G` with at most
+most `C Δ t * n ^ (2 - 2 * (Δ - 1) / (Δ ^ 2 + Δ - 4)) * log n ^ 3`: some graph `G` with at most
 this many edges has the property that every coloring of its edges with `t` colors has a color class
 that contains a copy of `H`. -/
 theorem multicolour_sizeRamsey_bdd_deg_le {Δ t n : ℕ} (hΔ : 3 ≤ Δ) (ht : 2 ≤ t)
     (H : SimpleGraph (Fin n)) [DecidableRel H.Adj] (hH : H.maxDegree ≤ Δ) :
     ∃ (N : ℕ) (G : SimpleGraph (Fin N)), G.edgeSet.ncard ≤
-        C₁ Δ t * n ^ (2 - 2 * (Δ - 1) / (Δ ^ 2 + Δ - 4) : ℝ) * log n ^ 3 ∧
+        C Δ t * n ^ (2 - 2 * (Δ - 1) / (Δ ^ 2 + Δ - 4) : ℝ) * log n ^ 3 ∧
       ∀ χ : G.EdgeLabeling (Fin t), ∃ i, H ⊑ χ.labelGraph i := by
   rcases le_or_gt n 1 with hn | hn
   · exact ⟨1, ⊥, by interval_cases n <;> simp,
       fun χ ↦ ⟨⟨0, by grind⟩, isContained_of_le_one hn H _⟩⟩
   obtain ⟨𝒞, h𝒞⟩ := exists_isCliqueDecomposition_top (Δ := Δ) (t := t) hn.le
   obtain ⟨s, hs, hχ⟩ := exists_ncard_edgeSet_cliqueUnion_le hΔ ht H hH hn.le k_mul_K_mul_le h𝒞
-  exact ⟨_, cliqueUnion s, hs.trans (mul_rpow_mul_log_pow_le_C₁_mul hΔ hn), hχ⟩
+  refine ⟨_, cliqueUnion s, ?_, hχ⟩
+  grw [hs, mul_rpow_mul_log_pow_le_C₁_mul hΔ hn, C₁_le_C hΔ (by omega)]
 
 end BddDegreeSizeRamseyViaContainers

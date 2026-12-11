@@ -28,6 +28,7 @@ lies between two graphs.
   `P(b ≤ #s) ≤ exp (2 * p * #A - b)`.
 * `BddDegreeSizeRamseyViaContainers.sum_powerset_filter_inter`: the intersection of the
   `p`-random subset of `A` with `B ⊆ A` is the `p`-random subset of `B`.
+* `SimpleGraph.binomialRandom_real_setOf_le`: `G(V, p)` contains `S` with probability `p ^ e(S)`.
 * `SimpleGraph.one_sub_sum_le_binomialRandom_real`: the union bound over the events that
   `G(V, p)` lies between `S i ≤ X i`, each of probability `p ^ e(S i) * (1 - p) ^ (N.choose 2 -
   e(X i))`.
@@ -215,5 +216,17 @@ lemma one_sub_sum_le_binomialRandom_real {κ : Type*} (A : Finset κ) (p : I)
     _ = _ := by
         congr! 2 with i hi
         exact binomialRandom_real_setOf_le_and_le p (hSX i hi)
+
+omit [Fintype V] in
+/-- The binomial random graph `G(V, p)` contains `S` with probability `p ^ e(S)`. -/
+lemma binomialRandom_real_setOf_le [Finite V] (p : I) (S : SimpleGraph V) :
+    G(V, p).real {G | S ≤ G} = (p : ℝ) ^ S.edgeSet.ncard := by
+  classical
+  have := Fintype.ofFinite V
+  have := binomialRandom_real_setOf_le_and_le p (le_top : S ≤ ⊤)
+  simp only [le_top, and_true] at this
+  rw [this, ← coe_edgeFinset, Set.ncard_coe_finset, ← coe_edgeFinset, Set.ncard_coe_finset,
+    card_edgeFinset_top_eq_card_choose_two]
+  simp
 
 end SimpleGraph
