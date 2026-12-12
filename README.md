@@ -11,7 +11,8 @@ Every proof is checked by Lean.
 
 ## Results
 
-**Theorem 1** (`multicolour_sizeRamsey_bdd_deg_le`). Let $\Delta \ge 3$ and $t \ge 2$. If $H$ is a
+**Theorem 1** (`multicolour_sizeRamsey_bdd_deg_le`, and `multicolour_sizeRamseyNumber_bdd_deg_le`
+for the size-Ramsey number `SimpleGraph.sizeRamseyNumber H t`). Let $\Delta \ge 3$ and $t \ge 2$. If $H$ is a
 graph on $n$ vertices with maximum degree at most $\Delta$, then
 
 $$\hat r_t(H) \le C \thinspace n^{2 - \frac{2(\Delta - 1)}{\Delta^2 + \Delta - 4}} (\log n)^3,$$
@@ -75,7 +76,7 @@ library theorem of the same name without the prime.
 | `Analysis/Log.lean` | Comparisons of logarithms, powers and binomial sums |
 | `Computability/Ackermann.lean` | Bounds by the Ackermann function of sums, products, powers and iterates |
 | `Probability/Binomial.lean` | Chernoff bounds for random subsets and the union bound for binomial random graphs |
-| `SimpleGraph/` | Maximum 2-density, decompositions into small regular components, unions of graphs without cliques, copy and clique hypergraphs, regular pairs and counting lemmas |
+| `SimpleGraph/` | Size-Ramsey numbers, maximum 2-density, decompositions into small regular components, unions of graphs without cliques, copy and clique hypergraphs, regular pairs and counting lemmas |
 | `SimpleGraph/MonoClique/` | 2-colorings without monochromatic cliques: closed pairs, the reduction to graphs whose pairs are all closed, and colorings of sparse graphs |
 | `RandomRamsey/` | The 0-statement of the random Ramsey theorem for cliques: building sequences, the process that grows them, the first moment bounds and the assembly |
 | `Supersaturation/` | Supersaturation for families of graphs and for covers of small weight |
@@ -86,8 +87,14 @@ library theorem of the same name without the prime.
 | `BinomialRandomGraph.lean` | Theorems 2, 3 and 4 |
 | `SizeRamsey.lean` | Theorem 1, and the random clique graph built from a decomposition of the complete graph into cliques |
 
-[`main.annotations.jsonl`](main.annotations.jsonl) links the statements of the
-[paper](https://arxiv.org/abs/2612.15401) to the Lean declarations that formalize them.
+[`main.annotations.jsonl`](main.annotations.jsonl) links the
+[paper](https://arxiv.org/abs/2612.15401) to the Lean that formalizes it, in the
+[Literature Links](https://github.com/mathlib-initiative/literature-links) format: its statements,
+the definitions in its text and the steps of its proofs. A statement is located by its LaTeX label,
+a proof step by its lines in `main.tex` of the arXiv v1 source, and a definition by the bytes of its
+defining clause or display there (pinned by the file's `sha256`). A proof step has kind
+`proof_step` and the id of its statement followed by `.s01`, `.s02` and so on. Lean ends without
+a version refer to this repository at the commit that holds the file.
 
 The formalization uses the hypergraph container theorems of Campos and Cheng and of Campos and
 Samotij from [HypergraphContainers](https://github.com/gdahia/HypergraphContainers), the graph

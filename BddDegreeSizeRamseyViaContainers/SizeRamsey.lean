@@ -8,6 +8,7 @@ module
 public import BddDegreeSizeRamseyViaContainers.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Coloring.EdgeLabeling
 public import Mathlib.Combinatorics.SimpleGraph.Copy
+public import BddDegreeSizeRamseyViaContainers.SimpleGraph.SizeRamsey
 import BddDegreeSizeRamseyViaContainers.Analysis.Log
 import BddDegreeSizeRamseyViaContainers.Container.BoundedDegree
 import BddDegreeSizeRamseyViaContainers.Probability.Binomial
@@ -40,7 +41,10 @@ The constant `C` of the statement, the constant `C₁` of the proof and its para
 * `BddDegreeSizeRamseyViaContainers.multicolour_sizeRamsey_bdd_deg_le`: Theorem 1.1 of the paper.
   For `Δ ≥ 3` and `t ≥ 2`, the `t`-color size-Ramsey number of a graph on `n` vertices with
   maximum degree at most `Δ` is at most
-  `C Δ t * n ^ (2 - 2 * (Δ - 1) / (Δ ^ 2 + Δ - 4)) * log n ^ 3`.
+  `C Δ t * n ^ (2 - 2 * (Δ - 1) / (Δ ^ 2 + Δ - 4)) * log n ^ 3`, stated as the existence of a graph
+  with at most this many edges that arrows `H` in `t` colors.
+* `BddDegreeSizeRamseyViaContainers.multicolour_sizeRamseyNumber_bdd_deg_le`: the same bound for the
+  size-Ramsey number `SimpleGraph.sizeRamseyNumber H t`.
 -/
 
 public section
@@ -752,5 +756,16 @@ theorem multicolour_sizeRamsey_bdd_deg_le {Δ t n : ℕ} (hΔ : 3 ≤ Δ) (ht : 
   obtain ⟨s, hs, hχ⟩ := exists_ncard_edgeSet_cliqueUnion_le hΔ ht H hH hn.le k_mul_K_mul_le h𝒞
   refine ⟨_, cliqueUnion s, ?_, hχ⟩
   grw [hs, mul_rpow_mul_log_pow_le_C₁_mul hΔ hn, C₁_le_C hΔ (by omega)]
+
+/-- **Size-Ramsey numbers of graphs of bounded degree** (Theorem 1.1), for the size-Ramsey number.
+For `Δ ≥ 3` and `t ≥ 2`, a graph `H` on `Fin n` with maximum degree at most `Δ` has
+`r̂_t(H) ≤ C Δ t * n ^ (2 - 2 * (Δ - 1) / (Δ ^ 2 + Δ - 4)) * log n ^ 3`. -/
+theorem multicolour_sizeRamseyNumber_bdd_deg_le {Δ t n : ℕ} (hΔ : 3 ≤ Δ) (ht : 2 ≤ t)
+    (H : SimpleGraph (Fin n)) [DecidableRel H.Adj] (hH : H.maxDegree ≤ Δ) :
+    (H.sizeRamseyNumber t : ℝ) ≤
+      C Δ t * n ^ (2 - 2 * (Δ - 1) / (Δ ^ 2 + Δ - 4) : ℝ) * log n ^ 3 := by
+  obtain ⟨N, G, hG, hχ⟩ := multicolour_sizeRamsey_bdd_deg_le hΔ ht H hH
+  grw [← hG]
+  exact_mod_cast SimpleGraph.Arrows.sizeRamseyNumber_le hχ
 
 end BddDegreeSizeRamseyViaContainers

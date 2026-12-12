@@ -266,7 +266,10 @@ fidelity:
     isomorphic to a subgraph of the color class (SimpleGraph.IsContained). The size-Ramsey bound
     is stated directly: there is a graph on Fin N, for some N, with at most
     C Δ t n^(2 - 2(Δ - 1)/(Δ^2 + Δ - 4)) (log n)^3 edges, every t-coloring of whose edges has a
-    color class containing H. The logarithm is the natural logarithm Real.log. The lower bound
+    color class containing H. The library also defines the size-Ramsey number
+    SimpleGraph.sizeRamseyNumber H t, the least number of edges of a graph on Fin N, for some N,
+    with this property, and BddDegreeSizeRamseyViaContainers.multicolour_sizeRamseyNumber_bdd_deg_le
+    bounds it by the same quantity. The logarithm is the natural logarithm Real.log. The lower bound
     for Conlon's conjecture is stated with the explicit constant c Δ = 1 / ack 64 Δ: for every
     N and every p in the unit interval with p ≤ c Δ N^(-2/(Δ + 2)), and every n ≥ Δ + 1 and
     t ≥ 2, partition universality holds with probability at most N^(-1/(Δ + 2))/c Δ. Nenadov

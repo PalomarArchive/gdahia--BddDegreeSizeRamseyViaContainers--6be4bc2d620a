@@ -25,6 +25,7 @@ public import BddDegreeSizeRamseyViaContainers.SimpleGraph.MonoClique.Sparse
 public import BddDegreeSizeRamseyViaContainers.SimpleGraph.MonoClique.Triangle
 public import BddDegreeSizeRamseyViaContainers.SimpleGraph.Ramsey
 public import BddDegreeSizeRamseyViaContainers.SimpleGraph.Regularity
+public import BddDegreeSizeRamseyViaContainers.SimpleGraph.SizeRamsey
 public import BddDegreeSizeRamseyViaContainers.SimpleGraph.TwoDensity
 public import BddDegreeSizeRamseyViaContainers.SizeRamsey
 public import BddDegreeSizeRamseyViaContainers.Supersaturation.AvoidingEmbedding
