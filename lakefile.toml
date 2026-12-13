@@ -1,8 +1,4 @@
 name = "BddDegreeSizeRamseyViaContainers"
-enableArtifactCache = true
-# Copies cached build outputs of dependencies such as TauCeti into their build directories, so
-# that `lake env lean` finds their `.olean` files.
-restoreAllArtifacts = true
 version = "0.1.0"
 keywords = ["math"]
 defaultTargets = ["BddDegreeSizeRamseyViaContainers", "Solution"]
