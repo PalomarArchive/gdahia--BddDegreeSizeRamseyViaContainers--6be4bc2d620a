@@ -45,7 +45,7 @@ sources:
       theorems with explicit constants, as listed in fidelity.divergences, and follows the
       structure of their proofs.
     license: "unknown"
-    author_endorsement: "not-contacted"
+    author_endorsement: "participated"
   - title: "Containers meets Park–Pham"
     authors:
       - "Marcelo Campos"
@@ -59,7 +59,7 @@ sources:
       gives the containers for the graphs without a copy of a graph of bounded degree used in the
       proofs of Theorems 1.1, 1.2 and 1.3 of the source.
     license: "CC-BY-4.0"
-    author_endorsement: "not-contacted"
+    author_endorsement: "endorsed"
   - title: "Towards an optimal hypergraph container lemma"
     authors:
       - "Marcelo Campos"
@@ -73,7 +73,7 @@ sources:
       containers for the graphs without a clique used in the proof of Theorem 1.2 of the source.
       The preprint is arXiv:2408.06617.
     license: "unknown"
-    author_endorsement: "not-contacted"
+    author_endorsement: "endorsed"
   - title: "A Short Proof of the Random Ramsey Theorem"
     authors:
       - "Rajko Nenadov"
@@ -280,9 +280,14 @@ fidelity:
     that every 2-coloring has a monochromatic K_(Δ+1).
 
 review:
-  status: "unchecked"
-  reviewers: []
-  notes: "Unreviewed"
+  status: "author-verified"
+  reviewers:
+    - "Gabriel Dahia"
+  notes: >-
+    Gabriel Dahia, an author of the source and the maintainer, checked that the statements of
+    BddDegreeSizeRamseyViaContainersPalomar/Challenge.lean and
+    BddDegreeSizeRamseyViaContainersPalomar/Solution.lean, with the definitions of the constants
+    they copy, are correct. Their proofs are checked by Lean.
 
 alignment:
   namespace: "BddDegreeSizeRamseyViaContainers"
