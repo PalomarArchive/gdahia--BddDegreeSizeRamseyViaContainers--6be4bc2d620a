@@ -25,8 +25,8 @@ and Ruciński:
 * Conlon's conjecture: if `N ≥ C Δ t * n` and `p ≥ C Δ t * N ^ (-2 / (Δ + 2))`, then the binomial
   random graph `G(N, p)` is, with probability at least `1 - exp (-p * n ^ 2 / C Δ t)`, partition
   universal for the graphs on `n` vertices with maximum degree at most `Δ`;
-* the same for the graphs with maximum 2-density at most `θ` if `p ≥ C Δ t * N ^ (-1 / θ) *
-  log N ^ 3`;
+* the same for the graphs with maximum 2-density at most `θ`, for any `θ ≥ 1`, if
+  `p ≥ C Δ t * N ^ (-1 / θ) * log N ^ 3`;
 * the lower bound for Conlon's conjecture: if `n ≥ Δ + 1` and `p ≤ c Δ * N ^ (-2 / (Δ + 2))`, then
   `G(N, p)` is partition universal for these graphs with probability at most
   `N ^ (-1 / (Δ + 2)) / c Δ`.

@@ -12,12 +12,12 @@ project:
     at least 1 - exp(-p n^2/C) every t-coloring of the edges of the binomial random graph G(N, p)
     has a color class containing every graph on n vertices with maximum degree at most Δ. This
     solves a conjecture of Conlon. The same holds for the graphs with maximum degree at most Δ
-    and maximum 2-density at most θ if p ≥ C N^(-1/θ) (log N)^3. The project also proves the
-    matching lower bound for Conlon's conjecture: there is a constant c > 0 depending only on Δ
-    such that if n ≥ Δ + 1 and p ≤ c N^(-2/(Δ + 2)), then G(N, p) has this property with
+    and maximum 2-density at most θ, for any θ ≥ 1, if p ≥ C N^(-1/θ) (log N)^3. The project also
+    proves the matching lower bound for Conlon's conjecture: there is a constant c > 0 depending
+    only on Δ such that if n ≥ Δ + 1 and p ≤ c N^(-2/(Δ + 2)), then G(N, p) has this property with
     probability at most N^(-1/(Δ + 2))/c. It follows from the 0-statement of the random Ramsey
-    theorem of Rödl and Ruciński for the clique K_(Δ+1), formalized after the proof of Nenadov
-    and Steger.
+    theorem of Rödl and Ruciński for the clique K_(Δ+1), formalized after the proof of Nenadov and
+    Steger.
   authors:
     - "Gabriel Dahia"
   license: "Apache-2.0"
@@ -41,10 +41,9 @@ sources:
     relationship: "formalizes"
     note: >-
       main.annotations.jsonl links the statements of the paper to the Lean declarations that
-      formalize them. The project proves its three main
-      theorems with explicit constants, as listed in fidelity.divergences, and follows the
-      structure of their proofs.
-    license: "unknown"
+      formalize them. The project proves its three main theorems with explicit constants, as listed
+      in fidelity.divergences, and follows the structure of their proofs.
+    license: "CC-BY-4.0"
     author_endorsement: "participated"
   - title: "Containers meets Park–Pham"
     authors:
@@ -169,39 +168,38 @@ automation:
         hardware: "local machine"
       prompting_notes: >-
         Fourteen instructions over four sessions: five in the first, five in the second, one in
-        the third and three in the fourth. The first instruction asked the agent to prepare the repository for a Palomar
-        submission whose main statements are bounds on the multicolor size-Ramsey numbers and
-        Conjecture 2.9, given as a screenshot, with the proofs left as sorry and the statements in
-        terms of Mathlib definitions. The next four asked for Mathlib's maximum degree, for the
-        constants as definitions depending on Δ and r with a separate constant for each result,
-        for the conjecture to be stated for all sufficiently large n with probability at least
-        1 - exp(-c p n^2) instead of asymptotically, and for the size-Ramsey bound
-        C n^(2 - 2(Δ - 1)/(Δ^2 + Δ - 4)) (log n)^3. After the maintainer added the third theorem
-        and renamed the statements, the sixth instruction asked the agent to formalize the paper,
-        using the container lemma of Campos and Cheng, the graph removal lemma and the existence
-        of designs from the maintainer's repositories, and proving the container theorem for
-        cliques from Theorem A of Campos and Samotij and the supersaturation lemma of the paper.
-        The seventh asked the agent to copy the proofs of a sibling repository into this one
-        instead of depending on it, and the eighth to link the paper to the formalization in the
+        the third and three in the fourth. The first instruction asked the agent to prepare the
+        repository for a Palomar submission whose main statements are bounds on the multicolor
+        size-Ramsey numbers and Conjecture 2.9, given as a screenshot, with the proofs left as sorry
+        and the statements in terms of Mathlib definitions. The next four asked for Mathlib's
+        maximum degree, for the constants as definitions depending on Δ and r with a separate
+        constant for each result, for the conjecture to be stated for all sufficiently large n with
+        probability at least 1 - exp(-c p n^2) instead of asymptotically, and for the size-Ramsey
+        bound C n^(2 - 2(Δ - 1)/(Δ^2 + Δ - 4)) (log n)^3. After the maintainer added the third
+        theorem and renamed the statements, the sixth instruction asked the agent to formalize the
+        paper, using the container lemma of Campos and Cheng, the graph removal lemma and the
+        existence of designs from the maintainer's repositories, and proving the container theorem
+        for cliques from Theorem A of Campos and Samotij and the supersaturation lemma of the paper.
+        The seventh asked the agent to copy the proofs of a sibling repository into this one instead
+        of depending on it, and the eighth to link the paper to the formalization in the
         literature-links format. The ninth asked whether TauCeti has a bound for multicolor Ramsey
         numbers and Chernoff's inequalities, and the tenth to move the project to TauCeti's
-        toolchain and depend on it instead of copying its files. In the third session, the
-        eleventh asked the agent to bring the project in line with the maintainer's standards for
-        Palomar submissions and Lean projects, and to update the links from the paper to the
-        formalization. Asked whether comparator should treat the constants as definition holes or
-        whether Challenge.lean should copy their definitions, the maintainer chose to copy them,
-        confirmed the repository name for the links, and chose the name of the module of the
-        constants. In the fourth session, the twelfth asked the agent to depend on the published
-        dependency repositories instead of local copies, and to state the three theorems with
-        one constant in terms of Δ and t, large enough that Challenge.lean needs none of the
-        constants of the proofs. Told that the published ExistenceOfSteinerSystems lacks an import
-        that TauCeti's Mathlib revision requires, the maintainer chose to publish the fix in that
-        repository. The thirteenth asked the agent to prove the lower bound for Conlon's
-        conjecture through a clique on Δ + 1 vertices and to add it to Challenge.lean and
-        Solution.lean, and the fourteenth, noting that the bound comes from the work of Rödl and
-        Ruciński, to formalize the proof of Nenadov and Steger, whose paper the maintainer added
-        to the repository. Asked how to state the bound, the maintainer chose an explicit
-        constant of its own, depending on Δ only.
+        toolchain and depend on it instead of copying its files. In the third session, the eleventh
+        asked the agent to bring the project in line with the maintainer's standards for Palomar
+        submissions and Lean projects, and to update the links from the paper to the formalization.
+        Asked whether comparator should treat the constants as definition holes or whether
+        Challenge.lean should copy their definitions, the maintainer chose to copy them, confirmed
+        the repository name for the links, and chose the name of the module of the constants. In the
+        fourth session, the twelfth asked the agent to depend on the published dependency
+        repositories instead of local copies, and to state the three theorems with one constant in
+        terms of Δ and t, large enough that Challenge.lean needs none of the constants of the
+        proofs. Told that the published ExistenceOfSteinerSystems lacks an import that TauCeti's
+        Mathlib revision requires, the maintainer chose to publish the fix in that repository. The
+        thirteenth asked the agent to prove the lower bound for Conlon's conjecture through a clique
+        on Δ + 1 vertices and to add it to Challenge.lean and Solution.lean, and the fourteenth,
+        noting that the bound comes from the work of Rödl and Ruciński, to formalize the proof of
+        Nenadov and Steger, whose paper the maintainer added to the repository. Asked how to state
+        the bound, the maintainer chose an explicit constant of its own, depending on Δ only.
   spend_usd: "not tracked"
   notes: >-
     Claude Code wrote the Lean statements, the README and this file at the request of Gabriel
@@ -256,27 +254,26 @@ fidelity:
     The constants of Theorems 1.1, 1.2 and 1.3 and the constant c of the failure probability
     are one definition C Δ t = ack (2 * Δ + 128) (Δ + t), where ack is the Ackermann function.
     "With high probability" is replaced by an explicit bound: for every N ≥ C Δ t n and every p
-    in the unit interval with p ≥ C Δ t N^(-2/(Δ + 2)), or p ≥ C Δ t N^(-1/θ) (log N)^3 in
-    Theorem 1.3, the property holds with probability at least 1 - exp(-p n^2/C Δ t). The graphs with maximum degree Δ in the paper are read as
-    the graphs H on Fin n with SimpleGraph.maxDegree H ≤ Δ, for any decidable adjacency
-    relation, which covers all graphs of maximum degree at most Δ. Theorem 1.3 assumes n ≥ 3, so
-    that the maximum 2-density SimpleGraph.m₂Density is defined; it is the maximum of
-    (e(H[s]) - 1)/(#s - 2) over the sets s of at least three vertices. A t-coloring of the edges
-    of G is a SimpleGraph.EdgeLabeling G (Fin t), and a color class containing H means that H is
-    isomorphic to a subgraph of the color class (SimpleGraph.IsContained). The size-Ramsey bound
-    is stated directly: there is a graph on Fin N, for some N, with at most
-    C Δ t n^(2 - 2(Δ - 1)/(Δ^2 + Δ - 4)) (log n)^3 edges, every t-coloring of whose edges has a
-    color class containing H. The library also defines the size-Ramsey number
+    in the unit interval with p ≥ C Δ t N^(-2/(Δ + 2)), or p ≥ C Δ t N^(-1/θ) (log N)^3 with
+    θ ≥ 1 in Theorem 1.3, the property holds with probability at least 1 - exp(-p n^2/C Δ t). The
+    graphs with maximum degree Δ in the paper are read as the graphs H on Fin n with
+    SimpleGraph.maxDegree H ≤ Δ, for any decidable adjacency relation, which covers all graphs of
+    maximum degree at most Δ. Theorem 1.3 assumes n ≥ 3, so that the maximum 2-density
+    SimpleGraph.m₂Density is defined; it is the maximum of (e(H[s]) - 1)/(#s - 2) over the sets s of
+    at least three vertices. A t-coloring of the edges of G is a SimpleGraph.EdgeLabeling G (Fin t),
+    and a color class containing H means that H is isomorphic to a subgraph of the color class
+    (SimpleGraph.IsContained). The size-Ramsey bound is stated directly: there is a graph on Fin N,
+    for some N, with at most C Δ t n^(2 - 2(Δ - 1)/(Δ^2 + Δ - 4)) (log n)^3 edges, every t-coloring
+    of whose edges has a color class containing H. The library also defines the size-Ramsey number
     SimpleGraph.sizeRamseyNumber H t, the least number of edges of a graph on Fin N, for some N,
     with this property, and BddDegreeSizeRamseyViaContainers.multicolour_sizeRamseyNumber_bdd_deg_le
     bounds it by the same quantity. The logarithm is the natural logarithm Real.log. The lower bound
-    for Conlon's conjecture is stated with the explicit constant c Δ = 1 / ack 64 Δ: for every
-    N and every p in the unit interval with p ≤ c Δ N^(-2/(Δ + 2)), and every n ≥ Δ + 1 and
-    t ≥ 2, partition universality holds with probability at most N^(-1/(Δ + 2))/c Δ. Nenadov
-    and Steger prove the 0-statement of the random Ramsey theorem for any number r ≥ 2 of colors
-    and every graph F that is not a forest of stars or, for r = 2, of paths of length 3; the
-    project proves it only
-    for two colors and F = K_(Δ+1), Δ ≥ 2, with the bound N^(-1/(Δ + 2))/c Δ on the probability
+    for Conlon's conjecture is stated with the explicit constant c Δ = 1 / ack 64 Δ: for every N and
+    every p in the unit interval with p ≤ c Δ N^(-2/(Δ + 2)), and every n ≥ Δ + 1 and t ≥ 2,
+    partition universality holds with probability at most N^(-1/(Δ + 2))/c Δ. Nenadov and Steger
+    prove the 0-statement of the random Ramsey theorem for any number r ≥ 2 of colors and every
+    graph F that is not a forest of stars or, for r = 2, of paths of length 3; the project proves it
+    only for two colors and F = K_(Δ+1), Δ ≥ 2, with the bound N^(-1/(Δ + 2))/c Δ on the probability
     that every 2-coloring has a monochromatic K_(Δ+1).
 
 review:
