@@ -10,9 +10,9 @@ project:
     O(n^(2 - 2(Δ - 1)/(Δ^2 + Δ - 4)) (log n)^3). For Δ ≥ 2 and t ≥ 2, there is a constant C
     depending only on Δ and t such that if N ≥ Cn and p ≥ C N^(-2/(Δ + 2)), then with probability
     at least 1 - exp(-p n^2/C) every t-coloring of the edges of the binomial random graph G(N, p)
-    has a color class containing every graph on n vertices with maximum degree at most Δ, which
-    is Conlon's conjecture. The same holds for the graphs with maximum degree at most Δ and
-    maximum 2-density at most θ if p ≥ C N^(-1/θ) (log N)^3. The project also proves the
+    has a color class containing every graph on n vertices with maximum degree at most Δ. This
+    solves a conjecture of Conlon. The same holds for the graphs with maximum degree at most Δ
+    and maximum 2-density at most θ if p ≥ C N^(-1/θ) (log N)^3. The project also proves the
     matching lower bound for Conlon's conjecture: there is a constant c > 0 depending only on Δ
     such that if n ≥ Δ + 1 and p ≤ c N^(-2/(Δ + 2)), then G(N, p) has this property with
     probability at most N^(-1/(Δ + 2))/c. It follows from the 0-statement of the random Ramsey
