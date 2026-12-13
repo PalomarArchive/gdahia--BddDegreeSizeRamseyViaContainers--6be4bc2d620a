@@ -7,17 +7,17 @@ project:
     A Lean 4 formalization of the three main results of "Size-Ramsey for bounded-degree graphs
     via containers" by Campos, Dahia, Marciano and Mota. For Δ ≥ 3 and t ≥ 2, every graph on n
     vertices with maximum degree at most Δ has t-color size-Ramsey number
-    O(n^(2 - 2(Δ - 1)/(Δ^2 + Δ - 4)) (log n)^3). For Δ ≥ 2 and t ≥ 2, if N ≥ Cn and
-    p ≥ C N^(-2/(Δ + 2)), then with probability at least 1 - exp(-p n^2/C) every t-coloring of
-    the edges of the binomial random graph G(N, p) has a color class containing every graph on n
-    vertices with maximum degree at most Δ, which is Conlon's conjecture. The same holds for the
-    graphs with maximum degree at most Δ and maximum 2-density at most θ if
-    p ≥ C N^(-1/θ) (log N)^3. The constant of all three results is the value
-    C = ack(2Δ + 128, Δ + t) of the Ackermann function. The project also proves the matching
-    lower bound for Conlon's conjecture: if n ≥ Δ + 1 and p ≤ c N^(-2/(Δ + 2)) with
-    c = 1/ack(64, Δ), then G(N, p) has this property with probability at most
-    N^(-1/(Δ + 2))/c. It follows from the 0-statement of the random Ramsey theorem of Rödl and
-    Ruciński for the clique K_(Δ+1), formalized after the proof of Nenadov and Steger.
+    O(n^(2 - 2(Δ - 1)/(Δ^2 + Δ - 4)) (log n)^3). For Δ ≥ 2 and t ≥ 2, there is a constant C
+    depending only on Δ and t such that if N ≥ Cn and p ≥ C N^(-2/(Δ + 2)), then with probability
+    at least 1 - exp(-p n^2/C) every t-coloring of the edges of the binomial random graph G(N, p)
+    has a color class containing every graph on n vertices with maximum degree at most Δ, which
+    is Conlon's conjecture. The same holds for the graphs with maximum degree at most Δ and
+    maximum 2-density at most θ if p ≥ C N^(-1/θ) (log N)^3. The project also proves the
+    matching lower bound for Conlon's conjecture: there is a constant c > 0 depending only on Δ
+    such that if n ≥ Δ + 1 and p ≤ c N^(-2/(Δ + 2)), then G(N, p) has this property with
+    probability at most N^(-1/(Δ + 2))/c. It follows from the 0-statement of the random Ramsey
+    theorem of Rödl and Ruciński for the clique K_(Δ+1), formalized after the proof of Nenadov
+    and Steger.
   authors:
     - "Gabriel Dahia"
   license: "Apache-2.0"
