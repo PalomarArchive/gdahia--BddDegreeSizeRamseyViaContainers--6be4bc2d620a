@@ -1,0 +1,71 @@
+name: Annotated paper
+
+# Builds the annotated paper (the arXiv PDF linked to the Lean code through main.annotations.jsonl)
+# and checks it on every push and pull request. Pushes to main deploy it to GitHub Pages once the
+# repository is public; Pages must be set to deploy from GitHub Actions.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: paper-overlay-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the build's Python packages
+        run: >-
+          python3 -m pip install --quiet pymupdf==2.2
+          "literature-links @ git+https://github.com/mathlib-initiative/literature-links@bf5a077074f548bd1b917162371c3a7ca468c4ef"
+      - name: Validate main.annotations.jsonl
+        run: literature-links validate main.annotations.jsonl
+      - name: Build the site
+        # Links into this repository point to the commit built; for a pull request, its head.
+        run: >-
+          python3 scripts/paper-overlay/build.py _site
+          --self-rev ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Check the site
+        run: |
+          literature-links scan _site/annotations
+          node scripts/paper-overlay/check_site.mjs _site
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: >-
+      github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+      && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

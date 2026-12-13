@@ -1,0 +1,19 @@
+{
+  "arxiv": "2612.15401",
+  "version": "v1",
+  "title": "Size-Ramsey for bounded-degree graphs via containers",
+  "lede": "Campos, Dahia, Marciano and Mota, arXiv:2612.15401v1. Statements, proof steps and definitions, with their Lean counterparts.",
+  "license": "CC-BY-4.0",
+  "pdf": {
+    "url": "https://arxiv.org/pdf/2612.15401v1",
+    "sha256": "09fdda0a04ee4acba4434708c23e8fa9535e77e7b6fb6ab07cdd82019c961858"
+  },
+  "source": {
+    "url": "https://arxiv.org/src/2612.15401v1",
+    "main_tex_sha256": "da4a881ee3d1405bbe5a1b3b2858ad5e49ce88f59149621b6bbb109cbe44a5db"
+  },
+  "viewer": {
+    "repository": "https://github.com/mathlib-initiative/seifert-van-kampen-tauceti",
+    "rev": "e1379658d14639004ba5530e75e84375b2575496"
+  }
+}

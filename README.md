@@ -96,6 +96,28 @@ defining clause or display there (pinned by the file's `sha256`). A proof step h
 `proof_step` and the id of its statement followed by `.s01`, `.s02` and so on. Lean ends without
 a version refer to this repository at the commit that holds the file.
 
+[`scripts/paper-overlay/`](scripts/paper-overlay) turns these annotations into an annotated copy of
+the paper, with the viewer of
+[seifert-van-kampen-tauceti](https://github.com/mathlib-initiative/seifert-van-kampen-tauceti): the
+arXiv PDF with a box on every statement, definition and proof step, each linked to its Lean code.
+The [Annotated paper](.github/workflows/paper-overlay.yml) workflow builds and checks it, and
+deploys it to GitHub Pages from `main` once the repository is public. To build it locally (Python
+3.11 or later with `pymupdf`), run
+
+```sh
+python3 scripts/paper-overlay/build.py _site
+python3 -m http.server 8123 --bind 127.0.0.1 -d _site
+```
+
+and open <http://127.0.0.1:8123/>. The build uses the arXiv PDF kept in the folder (`paper.pdf`,
+CC BY 4.0, pinned by its `sha256` in `paper.json`) and `positions.json`, which records where every
+annotation lands in it; it needs neither TeX nor the LaTeX source. A box covers exactly the source
+an annotation selects: `locate.py` downloads the arXiv source, compiles it with tectonic with an
+invisible marker at both ends of every annotated span, and records where each one lands. After
+adding an annotation or changing where one points in the LaTeX source, run
+`python3 scripts/paper-overlay/locate.py` (it needs tectonic and biber) and commit `positions.json`;
+the build refuses an annotation whose LaTeX location `positions.json` was not made for.
+
 The formalization uses the hypergraph container theorems of Campos and Cheng and of Campos and
 Samotij from [HypergraphContainers](https://github.com/gdahia/HypergraphContainers), the graph
 removal lemma from [HypergraphRemovalLemma](https://github.com/gdahia/HypergraphRemovalLemma),
